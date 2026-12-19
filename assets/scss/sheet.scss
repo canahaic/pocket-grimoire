@@ -4,8 +4,24 @@
 @import "./base/root";
 @import "./base/elements";
 
-a {
-    color: #337ab7;
+// Sheet layout: a single readable column.
+.body-sheet > main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-bottom: calc(var(--safe-bottom) + 1rem);
+
+    > footer {
+        margin-top: 1.5rem;
+        color: var(--text-muted);
+
+        > p {
+            margin-bottom: 1rem;
+        }
+    }
+
+    > p > small {
+        color: var(--text-muted);
+    }
 }
 
 @import "./objects/no-btn";
@@ -13,10 +29,12 @@ a {
 
 @import "./components/body";
 @import "./components/title";
+@import "./components/details";
 @import "./components/edition";
 @import "./components/button";
 @import "./components/dialog";
 @import "./components/qr";
+@import "./components/input";
 @import "./components/locale-form";
 @import "./components/breakdown";
 @import "./components/community";
@@ -71,6 +89,25 @@ a {
 
     .edition {
         page-break-inside: avoid;
+    }
+
+    .details {
+        background: none;
+        border: none;
+        border-radius: 0;
+    }
+
+    .details__summary {
+        min-height: 0;
+        padding: 0;
+
+        &::after {
+            display: none;
+        }
+    }
+
+    .details__body {
+        padding: 0;
     }
 
     .edition > summary {

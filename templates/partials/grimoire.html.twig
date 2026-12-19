@@ -1,30 +1,32 @@
 {% embed 'includes/details.html.twig' with {
+    view: 'grimoire',
     summary: 'grimoire.title'|trans,
     id: 'grimoire'
 } %}
     {% import 'macros/forms.html.twig' as forms %}
+    {% import 'macros/icons.html.twig' as icons %}
     {% block body %}
     <div class="pad-wrapper">
         <div class="pad pad--growable js--pad"></div>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" class="pad-wrapper__icon"><!--! Font Awesome Pro 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path fill="currentColor" d="M246.6 361.4C252.9 367.6 256 375.8 256 384s-3.125 16.38-9.375 22.62l-96 96c-12.5 12.5-32.75 12.5-45.25 0l-96-96c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L96 402.8v-293.5L54.63 150.6c-12.5 12.5-32.75 12.5-45.25 0s-12.5-32.75 0-45.25l96-96c12.5-12.5 32.75-12.5 45.25 0l96 96C252.9 111.6 256 119.8 256 128s-3.125 16.38-9.375 22.62c-12.5 12.5-32.75 12.5-45.25 0L160 109.3v293.5l41.38-41.38C213.9 348.9 234.1 348.9 246.6 361.4z"/></svg>
     </div>
 
-    {% include 'partials/grimoire/demon-bluffs.html.twig' %}
-
-    <ul class="button-list mt-4">
-        <li>{% include 'partials/grimoire/add-token.html.twig' %}</li>
-        <li>{% include 'partials/grimoire/add-reminder.html.twig' %}</li>
-        <li>{% include 'partials/grimoire/add-traveller.html.twig' %}</li>
-        <li>{% include 'partials/grimoire/add-fabled.html.twig' %}</li>
-        <li>{% include 'partials/grimoire/show-tokens.html.twig' %}</li>
-        <li>{% include 'partials/grimoire/export-game.html.twig' %}</li>
-        <li><button type="button" class="button button--full-height" id="reset-height">{{ 'grimoire.grimoire.reset_height'|trans }}</button></li>
-        <li><button type="button" class="button button--full-height button--warning" id="clear-grimoire" data-confirm="{{ 'grimoire.grimoire.clear_grimoire_warning'|trans }}">{{ 'grimoire.grimoire.clear_grimoire'|trans }}</button></li>
+    <ul class="toolbar" aria-label="{{ 'grimoire.title'|trans }}">
+        <li class="toolbar__item">{% include 'partials/grimoire/add-token.html.twig' %}</li>
+        <li class="toolbar__item">{% include 'partials/grimoire/add-reminder.html.twig' %}</li>
+        <li class="toolbar__item">{% include 'partials/grimoire/add-traveller.html.twig' %}</li>
+        <li class="toolbar__item">{% include 'partials/grimoire/add-fabled.html.twig' %}</li>
+        <li class="toolbar__item">{% include 'partials/grimoire/show-tokens.html.twig' %}</li>
+        <li class="toolbar__item">{% include 'partials/grimoire/export-game.html.twig' %}</li>
+        <li class="toolbar__item"><button type="button" class="tool" id="reset-height">{{ icons.icon('height', 'tool__icon') }}<span class="tool__label">{{ 'grimoire.grimoire.reset_height'|trans }}</span></button></li>
+        <li class="toolbar__item"><button type="button" class="tool tool--danger" id="clear-grimoire" data-confirm="{{ 'grimoire.grimoire.clear_grimoire_warning'|trans }}">{{ icons.icon('trash', 'tool__icon') }}<span class="tool__label">{{ 'grimoire.grimoire.clear_grimoire'|trans }}</span></button></li>
     </ul>
 
-    <details id="grimoire-settings" class="pad pad--bluffs mt-4">
-        <summary class="pad__title">{{ 'grimoire.grimoire.token_settings'|trans }}</summary>
-        <div>
+    {% include 'partials/grimoire/demon-bluffs.html.twig' %}
+
+    <details id="grimoire-settings" class="card card--collapsible mt-4">
+        <summary class="card__title">{{ icons.icon('gear', 'card__icon') }}<span>{{ 'grimoire.grimoire.token_settings'|trans }}</span></summary>
+        <div class="card__body">
 
             <div class="mt-4">
                 {{ forms.switch({

@@ -1,4 +1,10 @@
-<button type="button" class="button button--full-height" id="qr-code-button" data-dialog="#qr-code-dialog" disabled>{{ 'setup.buttons.qr_code_button'|trans }}</button>
+{% import 'macros/icons.html.twig' as icons %}
+<button type="button" class="setup-step" id="qr-code-button" data-dialog="#qr-code-dialog" disabled>
+    <span class="setup-step__number" aria-hidden="true">3</span>
+    {{ icons.icon('qr', 'setup-step__icon') }}
+    <span class="setup-step__label">{{ 'setup.buttons.qr_code_button'|trans }}</span>
+    {{ icons.icon('chevron', 'setup-step__chevron') }}
+</button>
 
 {% embed 'includes/dialog.html.twig' with {
     id: 'qr-code-dialog',

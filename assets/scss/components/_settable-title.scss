@@ -5,11 +5,13 @@
     font-size: inherit;
     font-weight: inherit;
     text-shadow: inherit;
+    cursor: text;
 }
 
 .settable-title__input {
     background-color: transparent;
     border: none;
+    border-bottom: 1.5px solid var(--accent);
     padding: 0;
     display: inline;
     font-family: inherit;
@@ -18,6 +20,10 @@
     font-size: inherit;
     font-weight: inherit;
     text-shadow: inherit;
+
+    &:focus {
+        outline: none;
+    }
 }
 
 .settable-title__input--full {

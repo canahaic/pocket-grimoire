@@ -1,4 +1,9 @@
-<button type="button" class="button button--full-height" id="clear-cache-button" data-dialog="#clear-cache">{{ 'setup.buttons.clear_cache_button'|trans }}</button>
+{% import 'macros/icons.html.twig' as icons %}
+<button type="button" class="setup-step setup-step--minor" id="clear-cache-button" data-dialog="#clear-cache">
+    {{ icons.icon('refresh', 'setup-step__icon') }}
+    <span class="setup-step__label">{{ 'setup.buttons.clear_cache_button'|trans }}</span>
+    {{ icons.icon('chevron', 'setup-step__chevron') }}
+</button>
 
 {% embed 'includes/dialog.html.twig' with {
     id: 'clear-cache',

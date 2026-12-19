@@ -1,50 +1,70 @@
-.jinxes {
-    border-collapse: collapse;
+// The jinx "table" is shown as a list of cards.
+.jinxes,
+.jinxes > tbody {
+    display: block;
+    width: 100%;
 }
 
 .jinxes__jinx {
-    opacity: 0.6;
     display: none;
+    grid-template-columns: 3.25rem 3.25rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.625rem;
+    padding: 0.75rem var(--gutter);
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    opacity: 0.5;
 
     &.is-active {
+        display: grid;
         opacity: 1;
-        display: table-row;
     }
 
     @at-root {
-        #{&}.is-active ~ #{&}.is-active > .jinxes__cell,
-        .is-show-all > #{&} ~ #{&} > .jinxes__cell {
-            border-top: 1px solid rgb(255 255 255 / 60%);
-        }
-
-        .is-show-all > #{&} ~ #{&} > .jinxes__cell {
-            border-top: 1px solid rgb(255 255 255 / 60%);
-        }
-
         .is-show-all > #{&} {
-            display: table-row;
+            display: grid;
         }
     }
 }
 
 .jinxes__cell {
-    padding: 0.5em 0.2em;
+    display: block;
+    padding: 0;
+    min-width: 0;
 }
 
 .jinxes__cell--text {
-    font-size: 0.8em;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--text-muted);
 }
 
 .jinxes__icon {
-    max-width: 4em;
+    width: 100%;
+    max-width: 3.25rem;
     display: block;
     margin: 0 auto;
 }
 
 .jinxes__name {
-    font-family: var(--serif-font);
-    font-size: 0.5em;
     display: block;
+    margin-top: 0.125rem;
+    font-size: 0.6875rem;
+    line-height: 1.15;
     text-align: center;
-    margin-top: 0.5em;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+#jinx-table:not(:has(.is-active)):not(.is-show-all) {
+    display: none;
+}
+
+#jinxes .switch {
+    padding: 0.25rem var(--gutter);
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
 }

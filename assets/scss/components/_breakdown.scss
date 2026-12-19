@@ -1,23 +1,33 @@
 .breakdown {
     width: 100%;
-    overflow: auto;
-    margin-bottom: 1em;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--bg-sunken);
 }
 
 .breakdown__table {
-    border: 0.05em solid #000;
-    border-collapse: collapse;
     width: 100%;
+    border-collapse: collapse;
     text-align: center;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .breakdown__heading,
 .breakdown__cell {
-    padding: 0.1em 0.2em;
+    padding: 0.375rem 0.3rem;
+    font-weight: 500;
 }
 
 .breakdown__heading {
-    text-align: end;
+    position: sticky;
+    left: 0;
+    padding-inline: 0.75rem 0.5rem;
+    text-align: start;
+    font-weight: 600;
+    background-color: var(--bg-sunken);
 
     &:lang(ja),
     &:lang(ko),
@@ -27,24 +37,31 @@
 }
 
 .breakdown__cell {
-    border-color: #000;
-    border-width: 0.05em;
-    border-left-style: solid;
+    border-left: 1px solid var(--border);
 
     @at-root {
         [dir="rtl"] & {
-            border-left-style: none;
-            border-right-style: solid;
+            border-left: none;
+            border-right: 1px solid var(--border);
         }
 
         .breakdown__table--highlighted & {
-            opacity: 0.7;
+            opacity: 0.55;
         }
     }
 
     &.is-count {
-        background-color: #fff6;
         opacity: 1;
+        font-weight: 800;
+        background-color: var(--accent-soft);
+    }
+}
+
+.breakdown__row--players {
+    border-bottom: 1px solid var(--border);
+
+    > .breakdown__cell {
+        font-weight: 700;
     }
 }
 

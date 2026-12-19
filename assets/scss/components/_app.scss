@@ -1,0 +1,629 @@
+// -----------------------------------------------------------------------------
+// App shell: top bar, one view at a time, bottom navigation (side rail on wide
+// screens). See assets/js/processes/app-shell.js.
+// -----------------------------------------------------------------------------
+
+.body-grimoire {
+    padding: 0;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(120% 60% at 50% -10%, rgb(212 173 98 / 7%), transparent 60%);
+    background-attachment: fixed;
+}
+
+.app {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: calc(var(--app-bar-h) + var(--safe-top));
+    padding-bottom: var(--nav-space);
+    padding-inline-start: var(--rail-w);
+}
+
+// Top bar ---------------------------------------------------------------------
+
+.app-bar {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    inset-inline: 0;
+    height: calc(var(--app-bar-h) + var(--safe-top));
+    padding: var(--safe-top) var(--gutter) 0;
+    padding-inline-start: calc(var(--gutter) + var(--rail-w));
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: rgb(17 15 20 / 84%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid var(--border);
+}
+
+.app-bar__title {
+    margin: 0;
+    font-family: var(--serif-font);
+    font-size: 1.375rem;
+    font-weight: normal;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--text);
+}
+
+.app-bar__script {
+    margin: 0;
+    margin-inline-start: auto;
+    min-width: 0;
+    max-width: 55%;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// Views -------------------------------------------------------------------
+
+.app-views {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--gutter) var(--gutter) calc(var(--gutter) * 1.5);
+
+    @at-root {
+        .app[data-view="grimoire"] & {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+    }
+}
+
+// Reading views stay a comfortable width; the grimoire uses all of it. Every
+// view shares the same container so hidden views measure like visible ones.
+.app-section:not([data-view="grimoire"]) {
+    max-width: var(--content-max);
+    margin-inline: auto;
+}
+
+.app-section {
+    margin-bottom: 1.5rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    // Hidden views stay laid out (so the grimoire can measure itself) but are
+    // clipped away and removed from the accessibility tree.
+    @at-root {
+        .app[data-view] &:not(.is-active) {
+            position: absolute;
+            top: 0;
+            inset-inline: var(--gutter);
+            height: 0;
+            margin: 0 auto;
+            overflow: hidden;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        // ...but their dialogs must still work.
+        .app[data-view] &:not(.is-active) dialog {
+            visibility: visible;
+            pointer-events: auto;
+        }
+    }
+}
+
+// Section headings: the <summary> of each section is a title, not a toggle.
+.app-section > .details__summary {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    list-style: none;
+    cursor: default;
+    margin-bottom: 1rem;
+    pointer-events: none;
+
+    &::-webkit-details-marker,
+    &::marker {
+        display: none;
+        content: "";
+    }
+
+    > .details__heading {
+        display: block;
+        font-family: var(--serif-font);
+        font-size: 1.75rem;
+        font-weight: normal;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
+        color: var(--text);
+        text-shadow: none;
+    }
+}
+
+// The grimoire is all about the pad, so its title is only for screen readers.
+#grimoire > .details__summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    margin: 0;
+}
+
+.app-section > .details__body {
+    padding: 0;
+}
+
+.app-section--plain {
+    padding-top: 0.5rem;
+}
+
+// Bottom navigation ---------------------------------------------------------
+
+.app-nav {
+    position: fixed;
+    z-index: 30;
+    bottom: 0;
+    inset-inline: 0;
+    padding-bottom: var(--safe-bottom);
+    background-color: rgb(17 15 20 / 90%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-top: 1px solid var(--border);
+
+    @media print {
+        display: none;
+    }
+}
+
+.app-nav__list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 0.25rem;
+    max-width: 560px;
+    display: flex;
+}
+
+.app-nav__item {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+}
+
+.app-nav__button {
+    width: 100%;
+    height: var(--nav-h);
+    padding: 0.375rem 0.125rem;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.15;
+    transition: color 0.15s ease;
+
+    > * {
+        pointer-events: none;
+    }
+
+    &:focus-visible {
+        outline-offset: -4px;
+        border-radius: var(--radius);
+    }
+
+    &.is-active {
+        color: var(--accent);
+    }
+}
+
+.app-nav__icon {
+    box-sizing: content-box;
+    width: 22px;
+    height: 22px;
+    padding: 0.25rem 1rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+
+    @at-root {
+        .is-active > & {
+            background-color: var(--accent-soft);
+        }
+    }
+}
+
+.app-nav__label {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+// Wide screens: the navigation becomes a rail down the side.
+@media (min-width: 960px) {
+
+    :root {
+        --rail-w: 96px;
+        --nav-space: 0px;
+    }
+
+    .app-nav {
+        top: calc(var(--app-bar-h) + var(--safe-top));
+        bottom: 0;
+        inset-inline-end: auto;
+        width: var(--rail-w);
+        padding: 0.75rem 0;
+        border-top: none;
+        border-inline-end: 1px solid var(--border);
+    }
+
+    .app-nav__list {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0 0.5rem;
+    }
+
+    .app-nav__button {
+        height: auto;
+        padding: 0.625rem 0.25rem;
+    }
+
+}
+
+// Cards, groups and small layout helpers -------------------------------------
+
+.card {
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--gutter);
+
+    @at-root {
+        .dialog & {
+            background-color: rgb(255 255 255 / 3%);
+        }
+    }
+}
+
+.card--flat {
+    padding: 0.5rem var(--gutter);
+}
+
+.card--collapsible {
+    padding: 0;
+
+    > .card__title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 52px;
+        padding: 0.5rem var(--gutter);
+        cursor: pointer;
+        list-style: none;
+        font-weight: 600;
+        color: var(--text);
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: "";
+            margin-inline-start: auto;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-right: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg) translate(-2px, -2px);
+            transition: transform 0.2s ease;
+        }
+    }
+
+    &[open] > .card__title::after {
+        transform: rotate(-135deg) translate(-2px, -2px);
+    }
+
+    > .card__body {
+        padding: 0 var(--gutter) var(--gutter);
+    }
+}
+
+.card__icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+}
+
+// Rows separated by hairlines (switches etc.).
+.settings-list {
+    > * {
+        margin: 0;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    > * + * {
+        border-top: 1px solid var(--border);
+    }
+}
+
+// Two-option tabs.
+.segmented {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 0.75rem;
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.segmented__option {
+    min-height: 40px;
+    padding: 0.375rem 0.75rem;
+    border: none;
+    border-radius: calc(var(--radius) - 4px);
+    background: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &.is-active {
+        background-color: var(--surface-3);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+    }
+}
+
+// Setup --------------------------------------------------------------------
+
+.setup-steps {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.setup-steps__item {
+    margin: 0;
+
+    & + & {
+        border-top: 1px solid var(--border);
+    }
+}
+
+.setup-step {
+    width: 100%;
+    min-height: 64px;
+    padding: 0.75rem var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    border: none;
+    background: none;
+    color: var(--text);
+    text-align: start;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    > * {
+        pointer-events: none;
+    }
+
+    &:hover,
+    &:active {
+        background-color: var(--surface-2);
+    }
+
+    &[disabled] {
+        cursor: not-allowed;
+        color: var(--text-muted);
+        background: none;
+    }
+}
+
+.setup-step__number {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    @at-root {
+        [disabled] > & {
+            background-color: transparent;
+            color: var(--text-muted);
+            box-shadow: inset 0 0 0 1.5px var(--border-strong);
+        }
+    }
+}
+
+.setup-step__icon {
+    width: 22px;
+    height: 22px;
+    color: var(--text-muted);
+
+    // Numbered steps don't need the icon as well.
+    @at-root {
+        .setup-step__number ~ & {
+            display: none;
+        }
+    }
+}
+
+.setup-step__label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.setup-step__chevron {
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+
+    @at-root {
+        [dir="rtl"] & {
+            transform: scaleX(-1);
+        }
+    }
+}
+
+.setup-step--minor {
+    min-height: 56px;
+    font-weight: 500;
+}
+
+// Grimoire toolbar ----------------------------------------------------------
+
+.toolbar {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 calc(var(--gutter) * -1) 1rem;
+    padding: 0.625rem var(--gutter) 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--gutter);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @media (min-width: 960px) {
+        margin-inline: 0;
+        padding-inline: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+.toolbar__item {
+    flex: none;
+    margin: 0;
+}
+
+.tool {
+    height: var(--tap);
+    padding: 0 1rem 0 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+
+    > * {
+        pointer-events: none;
+    }
+
+    &:hover {
+        background-color: var(--surface-3);
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+
+    &[disabled] {
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+.tool__icon {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+
+    @at-root {
+        .tool--danger > & {
+            color: var(--danger);
+        }
+    }
+}
+
+// Sticky action area at the bottom of long dialogs --------------------------
+
+.sheet-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 1rem -1.25rem -1.5rem;
+    padding: 0.75rem 1.25rem calc(0.75rem + var(--safe-bottom));
+    background-color: var(--bg-raised);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -10px 24px rgb(0 0 0 / 35%);
+}
+
+.sheet-footer__layout {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+
+    > label {
+        margin: 0;
+        flex: none;
+    }
+}
+
+// "More" view: separate the stacked sections.
+.app[data-view="more"] .app-section.is-active ~ .app-section.is-active {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+#storyteller-notes .details__body > p {
+    margin-top: 0.75rem;
+}
+
+#acknowledgements .details__body {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+
+    > p {
+        margin-bottom: 0.75rem;
+    }
+}
+
+// Pages without the app shell (e.g. /tokens) still need some breathing room.
+.body-grimoire > main:not(:has(> .app)) {
+    padding: var(--gutter);
+}

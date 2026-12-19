@@ -1,39 +1,73 @@
+// Dialogs are bottom sheets on phones and centred panels on larger screens.
+// "Hide background" dialogs are the ones shown to players, so they are always
+// centred and fully cover the grimoire.
+
+@keyframes dialog-sheet-in {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+@keyframes dialog-pop-in {
+    from { transform: scale(0.97); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
 .dialog {
-    background-color: transparent;
-    border: none;
-    margin: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto auto 0;
     padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--text);
+    overflow: visible;
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+    }
+
+    &::backdrop {
+        background-color: rgb(8 6 10 / 60%);
+    }
 }
 
-.dialog--blur-background::backdrop {
-    background-image: radial-gradient(circle at center, rgb(0 0 0 / 50%) 20%, rgb(0 0 0 / 70%) 100%);
-    backdrop-filter: blur(0.5em);
-}
-
+.dialog--blur-background::backdrop,
 .dialog--blur-background + .backdrop {
-    background-image: radial-gradient(circle at center, rgb(0 0 0 / 50%) 20%, rgb(0 0 0 / 70%) 100%);
-    backdrop-filter: blur(0.5em);
+    background-color: rgb(8 6 10 / 55%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
-.dialog--hide-background::backdrop {
-    background-color: #000;
-    background-image: url("../../img/background-img3.webp");
-}
-
+.dialog--hide-background::backdrop,
 .dialog--hide-background + .backdrop {
-    background-color: #000;
-    background-image: url("../../img/background-img3.webp");
+    background-color: #0b090d;
+    background-image:
+        radial-gradient(80% 60% at 50% 40%, rgb(212 173 98 / 8%), transparent 70%),
+        url("../../img/background-img3.webp");
 }
 
 .dialog__content {
-    border: 0.2em solid #000;
-    background-color: #fff;
+    --dialog-bg: var(--bg-raised);
     position: relative;
-    width: min(80vw, 30em);
-    max-width: 100%;
-    background-image: url("../../img/background-img.webp");
-    margin-left: auto;
-    margin-right: auto;
+    width: 100%;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - var(--safe-top) - 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background-color: var(--dialog-bg);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -16px 48px rgb(0 0 0 / 50%);
+    padding-bottom: var(--safe-bottom);
+
+    @media (prefers-reduced-motion: no-preference) {
+        [open] > & {
+            animation: dialog-sheet-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+    }
 
     @at-root {
         .dialog--polyfilled > #{&} {
@@ -44,37 +78,138 @@
 }
 
 .dialog__header {
-    padding: 1em;
+    position: sticky;
+    top: 0;
+    z-index: 3;
     display: flex;
-    flex-direction: row;
-    gap: 1em;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem 0.75rem 1.25rem;
+    background-color: var(--dialog-bg);
+
+    // Grab handle.
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0.5rem;
+        left: 50%;
+        width: 36px;
+        height: 4px;
+        margin-left: -18px;
+        border-radius: 999px;
+        background-color: var(--border-strong);
+    }
+
+    @at-root {
+        [dir="rtl"] & {
+            padding: 1.25rem 1.25rem 0.75rem 1rem;
+        }
+    }
 }
 
 .dialog__title {
-    font-family: var(--serif-font);
-    text-shadow:
-        -0.05em -0.05em 0.1em rgb(255 255 255 / 80%),
-        0.05em 0.05em 0.1em rgb(0 0 0 / 40%);
-    margin: 0;
     flex-grow: 1;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--serif-font);
+    font-size: 1.5rem;
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--text);
+    text-shadow: none;
+}
+
+.dialog__hide-wrapper {
+    flex: none;
 }
 
 .dialog__hide {
     @extend %no-btn;
-    cursor: pointer;
-    font-size: 2em;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 1.625rem;
     line-height: 1;
-    text-shadow:
-        -0.05em -0.05em 0.1em rgb(255 255 255 / 80%),
-        0.05em 0.05em 0.1em rgb(0 0 0 / 40%);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+        background-color: var(--surface-3);
+        color: var(--text);
+    }
 }
 
 .dialog__body {
-    padding: 1em;
+    padding: 1.25rem 1.25rem 1.5rem;
 
     @at-root {
         .dialog__header + #{&} {
-            padding-top: 0;
+            padding-top: 0.25rem;
         }
     }
+
+    > p,
+    > form > p {
+        margin-bottom: 1rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+// Shown to players: centred, roomy, no grab handle.
+.dialog--hide-background {
+    margin: auto;
+    width: calc(100% - 24px);
+
+    > .dialog__content {
+        border-radius: 22px;
+        border-bottom: 1px solid var(--border);
+        max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation-name: dialog-pop-in;
+        }
+    }
+
+    .dialog__header::before {
+        display: none;
+    }
+}
+
+@media (min-width: 640px) {
+
+    .dialog {
+        margin: auto;
+        width: min(560px, calc(100% - 48px));
+    }
+
+    .dialog__content {
+        max-height: 86vh;
+        max-height: 86dvh;
+        border-radius: 22px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 24px 64px rgb(0 0 0 / 55%);
+
+        @media (prefers-reduced-motion: no-preference) {
+            [open] > & {
+                animation-name: dialog-pop-in;
+            }
+        }
+    }
+
+    .dialog__header::before {
+        display: none;
+    }
+
+    // Character selection has a lot to show.
+    #character-select {
+        width: min(860px, calc(100% - 48px));
+    }
+
 }

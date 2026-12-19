@@ -1,4 +1,5 @@
-<button type="button" class="button button--full-height" id="export-game" data-dialog="#game-export">{{ 'grimoire.export.title'|trans }}</button>
+{% import 'macros/icons.html.twig' as icons %}
+<button type="button" class="tool" id="export-game" data-dialog="#game-export">{{ icons.icon('share', 'tool__icon') }}<span class="tool__label">{{ 'grimoire.export.title'|trans }}</span></button>
 
 {% embed 'includes/dialog.html.twig' with {
     id: 'game-export',

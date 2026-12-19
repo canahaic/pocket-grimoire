@@ -1,35 +1,72 @@
+// Main button. On its own it's the primary (gold) action; inside a list of
+// buttons it becomes a quieter secondary button.
 .button {
-    font-family: var(--sans-font);
-    font-size: 0.85em;
-    line-height: inherit;
-    hyphens: auto;
+    position: relative;
     width: 100%;
-    padding: 0;
-    background-color: var(--bg-colour, var(--blue));
-    border: 0.1em solid #000;
-    border-radius: 0.2em;
-    box-shadow:
-        inset 0.1em 0.1em 0.2em rgb(255 255 255 / 30%),
-        inset -0.1em -0.1em 0.2em rgb(0 0 0 / 30%),
-        0.1em 0.1em 0.2em rgb(0 0 0 / 40%);
-    color: #000;
-    padding-left: 0.5em;
-    padding-right: 0.5em;
+    min-height: var(--tap);
+    padding: 0.625rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--sans-font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
 
-    // &[aria-disabled="true"],
+    &:hover {
+        background-color: var(--accent-hover);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
     &[disabled] {
-        opacity: 0.7;
-        box-shadow: none;
-        color: #333;
-        border-color: #333;
-        filter: grayscale(0.5);
+        opacity: 0.45;
         cursor: not-allowed;
+        transform: none;
     }
 }
 
+.button--secondary,
+.button-list .button:not(.button--primary):not(.button--warning) {
+    background-color: var(--surface-2);
+    border-color: var(--border-strong);
+    color: var(--text);
+
+    &:hover {
+        background-color: var(--surface-3);
+    }
+}
+
+.button--primary {
+    background-color: var(--accent);
+    border-color: transparent;
+    color: var(--on-accent);
+}
+
 .button--warning {
-    background-color: var(--orange);
+    background-color: var(--danger-soft);
+    border-color: rgb(234 116 102 / 30%);
+    color: var(--danger);
+
+    &:hover {
+        background-color: rgb(234 116 102 / 20%);
+    }
 }
 
 .button--full-height {

@@ -1,9 +1,9 @@
 .locale-form {
-    --gap: 1em;
     display: flex;
     flex-flow: row nowrap;
-    gap: var(--gap);
-    margin-top: var(--gap);
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
 
     @media print {
         display: none;
@@ -11,34 +11,44 @@
 }
 
 .locale-form--setup {
-    border-top: 1px solid #ccc;
-    padding-top: var(--gap);
+    padding: 0.625rem 0.625rem 0.625rem var(--gutter);
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    @at-root {
+        [dir="rtl"] & {
+            padding: 0.625rem var(--gutter) 0.625rem 0.625rem;
+        }
+    }
 }
 
 .locale-form--sheet {
-    margin-bottom: var(--gap);
+    margin-bottom: 1rem;
 }
 
-.locale-form__label,
-.locale-form__action {
+.locale-form__label {
     display: flex;
-    justify-content: center;
+    flex: none;
+    color: var(--text-muted);
+    margin: 0;
 }
 
-.locale-form__action {
-    flex: 0 0 1em;
+.locale-form__label-icon {
+    width: 1.5rem;
 }
 
 .locale-form__dropdown {
     flex: 1 1 auto;
+    min-width: 0;
 }
 
-.locale-form__label-icon {
-    width: 1.5em;
+.locale-form__action {
+    flex: none;
+    width: var(--tap);
+    padding: 0;
 }
 
 .locale-form__icon {
-    margin-top: 0.2em;
-    margin-bottom: 0.2em;
-    width: 0.85em;
+    width: 1rem;
 }

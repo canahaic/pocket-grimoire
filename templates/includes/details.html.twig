@@ -1,9 +1,14 @@
 {% set attributes = [] %}
+{% set detailsClasses = ['details'] %}
 {% if class|default('') != '' %}
-    {% set attributes = attributes|merge(['class="details ' ~ class ~ '"']) %}
-{% else %}
-    {% set attributes = attributes|merge(['class="details"']) %}
+    {% set detailsClasses = detailsClasses|merge([class]) %}
 {% endif %}
+{% if view|default('') != '' %}
+    {# Sections that belong to a view in the app shell (see app-shell.js). #}
+    {% set detailsClasses = detailsClasses|merge(['app-section']) %}
+    {% set attributes = attributes|merge(['data-view="' ~ view ~ '"']) %}
+{% endif %}
+{% set attributes = attributes|merge(['class="' ~ detailsClasses|join(' ') ~ '"']) %}
 {% if id|default('') != '' %}
     {% set attributes = attributes|merge(['id="' ~ id ~ '"']) %}
 {% endif %}

@@ -1,5 +1,10 @@
 title: Pocket Grimoire
 
+app:
+    navigation: Main
+    more: More
+    no_script: No script loaded
+
 forms:
     file:
         placeholder: Choose file

@@ -3,7 +3,11 @@
 
     > svg {
         display: block;
-        background-color: #fff;
+        width: min(100%, 320px);
+        height: auto;
         margin: 0 auto;
+        padding: 12px;
+        border-radius: var(--radius);
+        background-color: #fff;
     }
 }

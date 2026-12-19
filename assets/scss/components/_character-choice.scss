@@ -2,9 +2,21 @@
     @extend %no-btn;
     display: block;
     width: 100%;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.12s ease, opacity 0.2s ease;
+
+    > * {
+        pointer-events: none;
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
 
     &[disabled] {
-        opacity: 0.5;
-        filter: grayscale(1) brightness(0.7)
+        opacity: 0.35;
+        filter: grayscale(1) brightness(0.7);
+        cursor: not-allowed;
     }
 }

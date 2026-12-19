@@ -1,10 +1,15 @@
 {% embed 'includes/details.html.twig' with {
+    view: 'night',
     summary: 'night_order.title'|trans,
     id: 'night-order'
 } %}
     {% import 'macros/forms.html.twig' as forms %}
     {% block body %}
-    <div class="carousel js--night-order--carousel">
+    <div class="segmented" role="tablist">
+        <button type="button" class="segmented__option is-active" role="tab" aria-selected="true" data-night-tab="0">{{ 'night_order.first_night'|trans }}</button>
+        <button type="button" class="segmented__option" role="tab" aria-selected="false" data-night-tab="1">{{ 'night_order.other_night'|trans }}</button>
+    </div>
+    <div class="carousel night-carousel js--night-order--carousel">
         {% set nights = {
             'first-night': 'night_order.first_night'|trans,
             'other-nights': 'night_order.other_night'|trans
@@ -23,7 +28,8 @@
     <div class="d-none">
         <input type="checkbox" name="night-order" id="night-order-swiped" value="on" aria-label="Show other nights" tabindex="-1">
     </div>
-    <p><small>{{ 'night_order.swipe_change'|trans }}</small></p>
+    <p class="hint">{{ 'night_order.swipe_change'|trans }}</p>
+    <div class="card card--flat settings-list">
     {{ forms.switch({
         node: 'p',
         label: 'night_order.show_dead'|trans,
@@ -36,6 +42,7 @@
         name: 'show-all',
         id: 'show-all'
     }) }}
+    </div>
     {% endblock %}
 {% endembed %}
 

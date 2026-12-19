@@ -8,17 +8,49 @@
 {% set body_class = 'body-grimoire' %}
 
 {% block body %}
+{% import 'macros/icons.html.twig' as icons %}
 
-<h1 class="title">{{ 'title'|trans }}</h1>
+<div class="app" id="app">
 
-{% include 'partials/setup.html.twig' %}
-{% include 'partials/grimoire.html.twig' %}
-{% include 'partials/jinxes.html.twig' %}
-{% include 'partials/night-order.html.twig' %}
-{% include 'partials/info-tokens.html.twig' %}
-{% include 'partials/notes.html.twig' %}
-{% include 'partials/acknowledgements.html.twig' %}
-{% include 'partials/community.html.twig' %}
+    <header class="app-bar">
+        <h1 class="app-bar__title">{{ 'title'|trans }}</h1>
+        <p class="app-bar__script" id="app-script-name" hidden></p>
+    </header>
+
+    <div class="app-views">
+        {% include 'partials/setup.html.twig' %}
+        {% include 'partials/grimoire.html.twig' %}
+        {% include 'partials/night-order.html.twig' %}
+        {% include 'partials/info-tokens.html.twig' %}
+        {% include 'partials/jinxes.html.twig' %}
+        {% include 'partials/notes.html.twig' %}
+        {% include 'partials/acknowledgements.html.twig' %}
+        <div class="app-section app-section--plain" data-view="more">
+            {% include 'partials/community.html.twig' %}
+        </div>
+    </div>
+
+    <nav class="app-nav" aria-label="{{ 'app.navigation'|trans }}">
+        {% set nav_items = [
+            { id: 'setup', icon: 'setup', label: 'setup.title'|trans },
+            { id: 'grimoire', icon: 'grimoire', label: 'grimoire.title'|trans },
+            { id: 'night', icon: 'moon', label: 'night_order.title'|trans },
+            { id: 'info', icon: 'info', label: 'info_tokens.title'|trans },
+            { id: 'more', icon: 'more', label: 'app.more'|trans },
+        ] %}
+        <ul class="app-nav__list">
+            {% for item in nav_items %}
+            <li class="app-nav__item">
+                <button type="button" class="app-nav__button" data-view-target="{{ item.id }}" aria-pressed="false">
+                    {{ icons.icon(item.icon, 'app-nav__icon') }}
+                    <span class="app-nav__label">{{ item.label }}</span>
+                </button>
+            </li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+</div>
 
 {% endblock %}
 

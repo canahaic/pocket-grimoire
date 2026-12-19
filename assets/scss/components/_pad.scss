@@ -1,38 +1,50 @@
 .pad {
-    border: 0.15em solid #000;
     position: relative;
-    background-color: #333;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background-color: #29262c;
     background-image: url("../../img/background-img2.webp");
+    box-shadow: inset 0 0 48px rgb(0 0 0 / 55%);
 }
 
+// Fills the screen between the top bar and the toolbar + navigation. Users can
+// still drag it taller (the height is remembered) or use "Reset height".
 .pad--growable {
-    height: 80vh;
+    height: 70vh;
+    height: calc(
+        100dvh
+        - var(--app-bar-h) - var(--safe-top)
+        - var(--nav-space)
+        - 0.75rem   // space above the pad
+        - 4.375rem  // toolbar
+    );
+    min-height: 320px;
     resize: vertical;
-    overflow: scroll;
+    overflow: auto;
+    overscroll-behavior: contain;
 }
 
 .pad--bluffs {
-    padding: 0.5em;
+    padding: var(--gutter);
 }
 
 .pad-wrapper {
     position: relative;
-    margin-bottom: 1em;
 }
 
 .pad-wrapper__icon {
-    color: #fff;
     position: absolute;
-    right: 0;
-    bottom: 0.15em;
-    pointer-events: none;
-    width: 1em;
+    right: 6px;
+    bottom: 6px;
+    width: 0.875rem;
     aspect-ratio: 1 / 1;
+    color: rgb(255 255 255 / 45%);
+    pointer-events: none;
 
     @at-root {
         [dir="rtl"] & {
             right: auto;
-            left: 0;
+            left: 6px;
         }
     }
 }
@@ -40,6 +52,5 @@
 .pad__title {
     font-family: var(--serif-font);
     font-weight: normal;
-    font-size: 1rem;
-    text-shadow: 0.1em 0.1em 0.1em rgb(0 0 0 / 80%);
+    font-size: 1.125rem;
 }

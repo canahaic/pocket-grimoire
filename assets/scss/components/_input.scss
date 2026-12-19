@@ -1,19 +1,61 @@
-.input {
-    --border-radius: 0.2em;
+.input,
+.locale-form__dropdown {
     display: block;
-    border: 0.1em solid #000;
-    border-radius: var(--border-radius);
     width: 100%;
-    box-shadow:
-        0.1em 0.1em 0.2em rgb(0 0 0 / 40%),
-        inset 0.1em 0.1em 0.2em rgb(0 0 0 / 30%);
-    padding: 0 0.3em;
-    background-color: #f5f5f5;
+    min-height: var(--tap);
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background-color: var(--bg-sunken);
+    color: var(--text);
     font-family: var(--sans-font);
-    font-size: .85em;
-    line-height: inherit;
+    // 16px stops iOS zooming in when the field gets focus.
+    font-size: 1rem;
+    line-height: 1.4;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+        color: var(--text-muted);
+        opacity: 0.7;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: var(--focus-ring);
+    }
+
+    &[aria-invalid="true"],
+    &:user-invalid {
+        border-color: var(--danger);
+    }
+}
+
+select.input,
+.locale-form__dropdown {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a096' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 1.125rem;
+    background-position: right 0.75rem center;
+    cursor: pointer;
+
+    @at-root {
+        [dir="rtl"] & {
+            background-position: left 0.75rem center;
+        }
+    }
+}
+
+textarea.input {
+    min-height: 7.5em;
+    resize: vertical;
 }
 
 .input--tall {
-    min-height: calc(1.4em * 5.5);
+    min-height: 40vh;
+    min-height: 40dvh;
 }

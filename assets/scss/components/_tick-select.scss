@@ -7,19 +7,31 @@
             &::before {
                 content: "✓";
                 position: absolute;
-                left: 50%;
-                top: 50%;
+                top: -0.25rem;
+                right: -0.25rem;
                 z-index: 1;
-                transform: translate(-50%, -50%);
-                font-size: 4em;
-                color: #fff;
-                text-shadow: 0 0 0.25em #000;
+                width: 1.5rem;
+                height: 1.5rem;
+                display: grid;
+                place-items: center;
+                border-radius: 50%;
+                background-color: var(--accent);
+                color: var(--on-accent);
+                font-size: 0.875rem;
+                font-weight: 800;
+                line-height: 1;
+                box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
             }
 
             > .tick-select__icon {
-                transform: scale(0.9);
+                transform: scale(0.92);
                 transform-origin: center;
             }
+        }
+
+        [dir="rtl"] .tick-select__checkbox:checked + &::before {
+            right: auto;
+            left: -0.25rem;
         }
     }
 

@@ -1,48 +1,51 @@
 .range {
     display: grid;
-    grid-template-columns: 1fr 1.5em;
-    grid-template-rows: min-content 1fr;
-    gap: 0.5em 1em;
+    grid-template-columns: 1fr auto;
     grid-template-areas:
-        "label label"
-        "range output";
+        "label output"
+        "range range";
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 0;
 }
 
 .range__label {
     grid-area: label;
+    font-size: 0.9375rem;
 }
 
 @mixin track {
     width: 100%;
+    height: 6px;
+    border-radius: 999px;
     cursor: pointer;
 }
 
 @mixin thumb {
     -webkit-appearance: none;
-    width: 1em;
-    height: 1em;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: none;
     border-radius: 50%;
-    background-color: #f5f5f5;
-    box-shadow:
-        inset 0.1em 0.1em 0.2em rgb(255 255 255 / 30%),
-        inset -0.1em -0.1em 0.2em rgb(0 0 0 / 30%),
-        0.1em 0.1em 0.2em rgb(0 0 0 / 40%);
+    background-color: #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 45%), 0 0 0 4px var(--accent-soft);
+    cursor: grab;
 }
 
 .range__input {
     grid-area: range;
     -webkit-appearance: none;
-    background-color: transparent;
-    background-color: #333;
-    background-image: linear-gradient(#679fd0, #679fd0);
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    margin: 12px 0;
+    border-radius: 999px;
+    background-color: var(--surface-3);
+    // --size is kept up to date by the JavaScript.
+    background-image: linear-gradient(var(--accent), var(--accent));
     background-size: calc(var(--size, 50) * 1%) 100%;
     background-repeat: no-repeat;
-    height: 0.5em;
-    margin-top: calc((1.4em / 2) - (0.5em / 2));
-    border-radius: 0.25em;
-    box-shadow:
-        inset 0.1em 0.1em 0.2em rgb(0 0 0 / 90%),
-        0.05em 0.05em 0.1em rgb(255 255 255 / 20%);
 
     @at-root {
         [dir="rtl"] & {
@@ -52,30 +55,43 @@
 
     &::-webkit-slider-runnable-track {
         @include track;
+        background: transparent;
     }
+
     &::-webkit-slider-thumb {
         @include thumb;
+        margin-top: -9px;
     }
 
     &::-moz-range-track {
         @include track;
+        background: transparent;
     }
+
     &::-moz-range-thumb {
         @include thumb;
     }
 
-    // Untested.
-    // &::-ms-fill-lower {
-    // }
-    // &::-ms-fill-upper {
-    // }
-    // &::-ms-thumb {
-    //     @include thumb;
-    // }
+    &:focus-visible {
+        outline: none;
 
+        &::-webkit-slider-thumb {
+            box-shadow: 0 1px 4px rgb(0 0 0 / 45%), var(--focus-ring);
+        }
+
+        &::-moz-range-thumb {
+            box-shadow: 0 1px 4px rgb(0 0 0 / 45%), var(--focus-ring);
+        }
+    }
 }
 
 .range__output {
     grid-area: output;
-    text-align: right;
+    min-width: 2.75rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background-color: var(--surface-2);
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }

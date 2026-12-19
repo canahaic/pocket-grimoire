@@ -7,21 +7,84 @@
         Times,
         serif;
     --sans-font:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
         Helvetica,
         Arial,
         sans-serif;
-    // Colours
-    --blue: #679fd0;
-    --orange: #d09f67;
-    --red: #d06767;
-    --dark-orange: #a16930;
-    --green: #679f67;
-    --dark-purple: #9f679f;
-    --purple: #d067d0;
-    --grey: #999;
-    // Group Colours
-    --good-team: #1d82ff;
-    --evil-team: #ff1d1d;
+
+    // Info token / accent palette (white text sits on all of these).
+    --blue: #3f6fa6;
+    --orange: #b8772c;
+    --red: #b5443e;
+    --dark-orange: #8a5420;
+    --green: #3e7d52;
+    --dark-purple: #66408a;
+    --purple: #9b4b9b;
+    --grey: #6a6470;
+
+    // Theme (dark by default - the grimoire is used in dim rooms).
+    --bg: #110f14;
+    --bg-raised: #1b181f;
+    --bg-sunken: #0c0a0f;
+    --surface-2: #26222b;
+    --surface-3: #312c37;
+    --border: rgb(255 255 255 / 8%);
+    --border-strong: rgb(255 255 255 / 15%);
+    --text: #f2ece3;
+    --text-muted: #a8a096;
+    --accent: #d4ad62;
+    --accent-hover: #e3c07c;
+    --accent-soft: rgb(212 173 98 / 15%);
+    --on-accent: #1d1509;
+    --danger: #ea7466;
+    --danger-soft: rgb(234 116 102 / 13%);
+    --focus-ring: 0 0 0 3px rgb(212 173 98 / 45%);
+    --good-team: #6aa6ff;
+    --evil-team: #ff7a6e;
+
+    // Shape and rhythm.
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --tap: 44px;
+    --gutter: 16px;
+
+    // App shell measurements.
+    --app-bar-h: 52px;
+    --nav-h: 64px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --nav-space: calc(var(--nav-h) + var(--safe-bottom));
+    --rail-w: 0px;
+    --content-max: 760px;
+
+    color-scheme: dark;
+}
+
+// The player-facing character sheet uses a light, parchment theme.
+.body-sheet {
+    --bg: #f5efe3;
+    --bg-raised: #fffcf6;
+    --bg-sunken: #ece4d4;
+    --surface-2: #efe7d8;
+    --surface-3: #e5dbc8;
+    --border: rgb(60 40 20 / 11%);
+    --border-strong: rgb(60 40 20 / 20%);
+    --text: #2b2219;
+    --text-muted: #6e6257;
+    --accent: #8a6420;
+    --accent-hover: #74531a;
+    --accent-soft: rgb(138 100 32 / 12%);
+    --on-accent: #fffaf0;
+    --focus-ring: 0 0 0 3px rgb(138 100 32 / 35%);
+    --good-team: #1f63c4;
+    --evil-team: #b9312a;
+
+    color-scheme: light;
 }
 
 // Goudy Mediaeval doesn't support cyrillic characters and Vietnamese

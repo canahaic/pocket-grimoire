@@ -1,4 +1,5 @@
-<button type="button" class="button button--full-height" id="add-token" data-dialog="#character-list" disabled>{{ 'grimoire.grimoire.add_token'|trans }}</button>
+{% import 'macros/icons.html.twig' as icons %}
+<button type="button" class="tool" id="add-token" data-dialog="#character-list" disabled>{{ icons.icon('plus', 'tool__icon') }}<span class="tool__label">{{ 'grimoire.grimoire.add_token'|trans }}</span></button>
 
 {% embed 'includes/dialog.html.twig' with {
     id: 'character-list',

@@ -1,4 +1,10 @@
-<button type="button" class="button button--full-height" id="select-characters" data-dialog="#character-select" disabled>{{ 'setup.buttons.select_characters'|trans }}</button>
+{% import 'macros/icons.html.twig' as icons %}
+<button type="button" class="setup-step" id="select-characters" data-dialog="#character-select" disabled>
+    <span class="setup-step__number" aria-hidden="true">2</span>
+    {{ icons.icon('users', 'setup-step__icon') }}
+    <span class="setup-step__label">{{ 'setup.buttons.select_characters'|trans }}</span>
+    {{ icons.icon('chevron', 'setup-step__chevron') }}
+</button>
 
 {% embed 'includes/dialog.html.twig' with {
     id: 'character-select',
@@ -29,6 +35,7 @@
             </table>
         </div>
 
+        <div class="card card--flat mb-4">
         {{ forms.range({
             classes: 'mb-4',
             label: 'setup.character_select.number_players'|trans,
@@ -59,7 +66,8 @@
             checked: false
         }) }}
 
-        <p><button type="button" class="button" id="player-select-random">{{ 'setup.character_select.highlight_random'|trans }}</button></p>
+        <p><button type="button" class="button button--secondary" id="player-select-random">{{ 'setup.character_select.highlight_random'|trans }}</button></p>
+        </div>
 
         {% set teams = {
             townsfolk: 'groups.townsfolk'|trans,
@@ -87,7 +95,8 @@
         </fieldset>
         {% endfor %}
 
-        <p>
+        <div class="sheet-footer">
+        <p class="sheet-footer__layout">
             <label for="token-layout">{{ 'setup.character_select.layout'|trans }}</label>
             <select name="token-layout" id="token-layout" class="input">
                 <option value="ellipse">{{ 'setup.character_select.ellipse'|trans }}</option>
@@ -100,9 +109,10 @@
         <input type="text" name="validation" id="player-select-validation" class="sr-only" aria-label="Validation" aria-description="This field exists just to aid with validation">
 
         <ul class="button-list">
-            <li><button type="submit" class="button button--full-height">{{ 'setup.character_select.draw_characters'|trans }}</button></li>
-            <li><button type="submit" class="button button--full-height" id="player-select-all">{{ 'setup.character_select.add_all'|trans }}</button></li>
+            <li><button type="submit" class="button button--full-height button--primary">{{ 'setup.character_select.draw_characters'|trans }}</button></li>
+            <li><button type="submit" class="button button--full-height button--secondary" id="player-select-all">{{ 'setup.character_select.add_all'|trans }}</button></li>
         </ul>
+        </div>
 
     </form>
     {% endblock %}
