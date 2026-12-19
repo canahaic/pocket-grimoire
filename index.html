@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr">
+<head>
+
+
+
+<title>Game - Pocket Grimoire</title><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="copyright" content="Skateside">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Skateside">
+<meta name="revisit-after" content="30 days">
+<meta name="description" content="A virtual grimoire for Blood on the Clocktower">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#110f14">
+
+<link rel="stylesheet" href="build/css/main.4be17476.css">
+</head>
+<body class="body-grimoire">
+
+<main role="main" id="main">
+<div class="app" id="app">
+
+    <header class="app-bar">
+        <h1 class="app-bar__title">Pocket Grimoire</h1>
+        <p class="app-bar__script" id="app-script-name" hidden></p>
+    </header>
+
+    <div class="app-views">
+            
+                
+<details data-view="setup" class="details app-section" id="setup" open>
+    <summary class="details__summary">
+        <h2 class="details__heading">Setup</h2>
+    </summary>
+    <div class="details__body">
+            <ol class="setup-steps">
+        <li class="setup-steps__item"><button type="button" class="setup-step" id="select-edition" data-dialog="#edition-list">
+    <span class="setup-step__number" aria-hidden="true">1</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>
+    <span class="setup-step__label">Select Edition</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="edition-list" data-dialog-hide-on="backdrop" aria-described-by="header-719119011" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-719119011" class="dialog__title">Select Edition</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">
+    <form id="select-edition-form" enctype="multipart/form-data">
+
+        <details name="select-edition" class="edition-details" data-id="official" open>
+            <summary class="edition-details__summary">Official scripts</summary>
+            <div class="edition-details__body">
+                <ul class="no-list">
+                    <li>
+                        <label for="edition-tb" class="radio">
+    <span class="radio__wrapper">
+        <input
+            type="radio"
+            name="edition"
+            value="tb"
+            id="edition-tb"
+            class="radio__input"
+            required                    >
+        <span class="radio__render"></span>
+    </span>
+    <span class="radio__label">Trouble Brewing</span>
+</label>
+
+                    </li>
+                    <li>
+                        <label for="edition-bmr" class="radio">
+    <span class="radio__wrapper">
+        <input
+            type="radio"
+            name="edition"
+            value="bmr"
+            id="edition-bmr"
+            class="radio__input"
+                                >
+        <span class="radio__render"></span>
+    </span>
+    <span class="radio__label">Bad Moon Rising</span>
+</label>
+
+                    </li>
+                    <li>
+                        <label for="edition-snv" class="radio">
+    <span class="radio__wrapper">
+        <input
+            type="radio"
+            name="edition"
+            value="snv"
+            id="edition-snv"
+            class="radio__input"
+                                >
+        <span class="radio__render"></span>
+    </span>
+    <span class="radio__label">Sects and Violets</span>
+</label>
+
+                    </li>
+                </ul>
+            </div>
+        </details>
+        <details name="select-edition" class="edition-details" data-id="upload">
+            <summary class="edition-details__summary">Upload a custom script</summary>
+            <div class="edition-details__body">
+                <label for="custom-script-upload" class="sr-only">Upload a custom script</label>
+                <span class="file-upload">
+    <input type="file"
+        class="file-upload__input"
+        name="custom-script-upload"
+        id="custom-script-upload"        accept="application/json"                required    >
+    <span class="file-upload__render"
+        aria-hidden="true"
+        data-placeholder="Choose file"
+        data-value="Browse"
+        data-button="Browse"
+    ></span>
+</span>
+
+            </div>
+        </details>
+        <details name="select-edition" class="edition-details" data-id="url">
+            <summary class="edition-details__summary">Enter a URL</summary>
+            <div class="edition-details__body">
+                <label for="custom-script-url" class="sr-only">Enter a URL</label>
+                <input type="url" name="custom-script-url" id="custom-script-url" class="input" placeholder="https://www.example.com/script.json" required data-no-store>
+            </div>
+        </details>
+        <details name="select-edition" class="edition-details" data-id="paste">
+            <summary class="edition-details__summary">Paste from clipboard</summary>
+            <div class="edition-details__body">
+                <label for="custom-script-paste" class="sr-only">Paste from clipboard</label>
+                <textarea name="custom-script-paste" id="custom-script-paste" class="input" placeholder='["washerwoman","investigator","librarian","chef"]' required></textarea>
+            </div>
+        </details>
+        <details name="select-edition" class="edition-details" data-id="botc">
+            <summary class="edition-details__summary">BotC Scripts</summary>
+            <div class="edition-details__body">
+                <label for="botc-scripts">Look up script</label>
+                <div class="media mb-4">
+                    <input type="text" name="botc-scripts" id="botc-scripts" class="input media__body" required data-no-store>
+                    <button type="button" class="button media__side" id="botc-scripts-lookup">
+                        <span class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-label="Select" class="locale-form__icon"><!--! Font Awesome Pro 6.1.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><title id="tick-icon">Select</title><path style="fill: currentColor;" d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"/></svg>
+                        </span>
+                    </button>
+                </div>
+                <div id="botc-scripts">
+                    <p class="align-centre" id="botc-scripts-loader" hidden>
+                        <span class="loader" aria-hidden="true">
+                            <span class="loader" aria-hidden="true"></span>
+                        </span>
+                    </p>
+                    <p id="botc-scripts-empty" hidden>No results could be found</p>
+                    <ul id="botc-scripts-results" class="no-list edition-details__entries" hidden></ul>
+                </div>
+            </div>
+        </details>
+
+        <template id="botc-scripts-entry">
+            <li>
+                <label class="radio edition-details__radio js--botc-scripts--label">
+                    <span class="radio__wrapper">
+                        <input
+                            type="radio"
+                            name="botc-script"
+                            class="radio__input js--botc-scripts--input"
+                        >
+                        <span class="radio__render"></span>
+                    </span>
+                    <span class="radio__label">
+                        <strong class="edition-details__name js--botc-scripts--name"></strong>
+                        <small class="edition-details__author js--botc-scripts--author"></small>
+                    </span>
+                </label>
+            </li>
+        </template>
+
+        <p>
+            <button type="submit" class="button">
+                <span class="button__text">Select</span>
+                <span class="button__loader" role="progressbar" aria-valuetext="Loading" aria-busy="false" aria-live="assertive" aria-valuemin="0" aria-valuemax="1">
+                    <span class="loader" aria-hidden="true"></span>
+                </span>
+            </button>
+        </p>
+
+    </form>
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="setup-steps__item"><button type="button" class="setup-step" id="select-characters" data-dialog="#character-select" disabled>
+    <span class="setup-step__number" aria-hidden="true">2</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg>
+    <span class="setup-step__label">Select Characters</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="character-select" data-dialog-hide-on="backdrop" aria-described-by="header-299446901" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-299446901" class="dialog__title">Select Characters</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <form id="player-select">
+
+        <template id="breakdown-player">
+            <tr class="breakdown__row breakdown__row--[id] js--breakdown--row">
+                <th scope="row" class="breakdown__heading js--breakdown--heading"></th>
+                <th scope="col" class="breakdown__cell js--breakdown--cell" data-count=""></th>
+            </tr>
+        </template>
+        <template id="breakdown-team">
+            <tr class="breakdown__row breakdown__row--[id] js--breakdown--row">
+                <th scope="row" class="breakdown__heading js--breakdown--heading"></th>
+                <td class="breakdown__cell js--breakdown--cell"></td>
+            </tr>
+        </template>
+
+        <div class="breakdown no-print">
+            <table class="breakdown__table breakdown__table--highlighted" id="breakdown-table">
+                <caption class="sr-only">The numbers of each team for the number of players.</caption>
+                <tbody id="breakdown-body"></tbody>
+            </table>
+        </div>
+
+        <div class="card card--flat mb-4">
+        <div class="range mb-4">
+    <label for="player-count" class="range__label">Number of players</label>
+    <input
+        type="range"
+        name="player-count"
+        id="player-count"
+        class="range__input"
+        min="5"        max="15"        step="1"        value="7"        data-output="#player-count-output"    >
+            <output id="player-count-output" class="range__output">7</output>
+    </div>
+
+
+        <div class="switch mb-4">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="toggle-abilities"
+        id="toggle-abilities"                        checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="toggle-abilities" class="switch__label">Show character abilities</label>
+</div>
+
+
+        <div class="switch mb-4">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="toggle-duplicates"
+        id="toggle-duplicates"                            >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="toggle-duplicates" class="switch__label">Allow duplicate characters</label>
+</div>
+
+
+        <p><button type="button" class="button button--secondary" id="player-select-random">Highlight random</button></p>
+        </div>
+
+                        <fieldset class="sidebar character-select__group is-hide-duplicates" data-team="townsfolk">
+            <legend class="sr-only">Townsfolk</legend>
+            <div class="sidebar__side character-select__score">
+                <div class="sidebar__side-content character-select__heading">
+                    <div class="character-select__title" aria-hidden="true">Townsfolk</div>
+                    <div class="character-select__score-box">
+                        <span class="js--character-select--count">0</span>
+                        <span class="character-select__score-seperator" data-vertical="-" data-horizontal="|"></span>
+                        <span class="js--character-select--total">X</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__body">
+                <div class="character-select__characters js--character-select--list"></div>
+            </div>
+        </fieldset>
+                <fieldset class="sidebar character-select__group is-hide-duplicates" data-team="outsider">
+            <legend class="sr-only">Outsiders</legend>
+            <div class="sidebar__side character-select__score">
+                <div class="sidebar__side-content character-select__heading">
+                    <div class="character-select__title" aria-hidden="true">Outsiders</div>
+                    <div class="character-select__score-box">
+                        <span class="js--character-select--count">0</span>
+                        <span class="character-select__score-seperator" data-vertical="-" data-horizontal="|"></span>
+                        <span class="js--character-select--total">X</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__body">
+                <div class="character-select__characters js--character-select--list"></div>
+            </div>
+        </fieldset>
+                <fieldset class="sidebar character-select__group is-hide-duplicates" data-team="minion">
+            <legend class="sr-only">Minions</legend>
+            <div class="sidebar__side character-select__score">
+                <div class="sidebar__side-content character-select__heading">
+                    <div class="character-select__title" aria-hidden="true">Minions</div>
+                    <div class="character-select__score-box">
+                        <span class="js--character-select--count">0</span>
+                        <span class="character-select__score-seperator" data-vertical="-" data-horizontal="|"></span>
+                        <span class="js--character-select--total">X</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__body">
+                <div class="character-select__characters js--character-select--list"></div>
+            </div>
+        </fieldset>
+                <fieldset class="sidebar character-select__group is-hide-duplicates" data-team="demon">
+            <legend class="sr-only">Demons</legend>
+            <div class="sidebar__side character-select__score">
+                <div class="sidebar__side-content character-select__heading">
+                    <div class="character-select__title" aria-hidden="true">Demons</div>
+                    <div class="character-select__score-box">
+                        <span class="js--character-select--count">0</span>
+                        <span class="character-select__score-seperator" data-vertical="-" data-horizontal="|"></span>
+                        <span class="js--character-select--total">X</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__body">
+                <div class="character-select__characters js--character-select--list"></div>
+            </div>
+        </fieldset>
+                <fieldset class="sidebar character-select__group is-hide-duplicates" data-team="traveller">
+            <legend class="sr-only">Travellers</legend>
+            <div class="sidebar__side character-select__score">
+                <div class="sidebar__side-content character-select__heading">
+                    <div class="character-select__title" aria-hidden="true">Travellers</div>
+                    <div class="character-select__score-box">
+                        <span class="js--character-select--count">0</span>
+                        <span class="character-select__score-seperator" data-vertical="-" data-horizontal="|"></span>
+                        <span class="js--character-select--total">X</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__body">
+                <div class="character-select__characters js--character-select--list"></div>
+            </div>
+        </fieldset>
+        
+        <div class="sheet-footer">
+        <p class="sheet-footer__layout">
+            <label for="token-layout">Layout</label>
+            <select name="token-layout" id="token-layout" class="input">
+                <option value="ellipse">Ellipse</option>
+                <option value="diagonal">Diagonal</option>
+                <option value="horizontal">Horizontal</option>
+                <option value="vertical">Vertical</option>
+            </select>
+        </p>
+
+        <input type="text" name="validation" id="player-select-validation" class="sr-only" aria-label="Validation" aria-description="This field exists just to aid with validation">
+
+        <ul class="button-list">
+            <li><button type="submit" class="button button--full-height button--primary">Draw Characters</button></li>
+            <li><button type="submit" class="button button--full-height button--secondary" id="player-select-all">Add All</button></li>
+        </ul>
+        </div>
+
+    </form>
+    </div>
+    </div>
+</dialog>
+
+    
+    
+
+        
+<dialog class="dialog dialog--hide-background" id="character-choice" data-dialog-hide-on="" aria-described-by="header-1199977209" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1199977209" class="dialog__title">Select Your Character</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <p>Tap any of the numbered tokens to choose your character. Darker ones have already been chosen.</p>
+    <div id="character-choice-wrapper" class="slot slot--3">
+    </div>
+    </div>
+    </div>
+</dialog>
+
+<template id="character-choice-template">
+    <div>
+        <button type="button" data-id="" class="character-choice">
+            <span class="character">
+                <span class="character__unknown js--character-choice--number"></span>
+            </span>
+        </button>
+    </div>
+</template>
+
+    
+    
+
+        
+<dialog class="dialog dialog--hide-background" id="character-decision" data-dialog-hide-on="" aria-described-by="header-1207670051" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1207670051" class="dialog__title">Remember Your Character</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <form id="character-decision-form">
+        <div id="character-decision-wrapper" class="mb-4"></div>
+        <p id="character-decision-ability"></p>
+        <p>
+            <label for="player-name" class="d-block text-small">Name yourself (optional)</label>
+            <input type="text" class="input" name="player-name" id="player-name" list="player-name-options">
+        </p>
+        <datalist id="player-name-options"></datalist>
+        <p><button type="submit" class="button" data-dialog-hide>Return to Character Select</button></p>
+    </form>
+    </div>
+    </div>
+</dialog>
+
+<template id="character-select-template">
+    <div class="character-select__character js--character-select">
+        <div class="character-select__duplicate js--character-select--duplicate-wrapper">
+            <button type="button" class="character-select__button character-select__button--prev" data-quantity-amount="-1">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="character-select__icon"><!--! Font Awesome Pro 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path fill="currentColor" d="M0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512C114.6 512 0 397.4 0 256zM168 232C154.7 232 144 242.7 144 256C144 269.3 154.7 280 168 280H344C357.3 280 368 269.3 368 256C368 242.7 357.3 232 344 232H168z"/></svg>
+            </button>
+            <input type="number" step="1" min="0" value="0" name="count-" tabindex="-1" class="character-select__count js--character-select--count" readonly>
+            <button type="button" class="character-select__button character-select__button--next" data-quantity-amount="1">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="character-select__icon"><!--! Font Awesome Pro 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path fill="currentColor" d="M0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512C114.6 512 0 397.4 0 256zM256 368C269.3 368 280 357.3 280 344V280H344C357.3 280 368 269.3 368 256C368 242.7 357.3 232 344 232H280V168C280 154.7 269.3 144 256 144C242.7 144 232 154.7 232 168V232H168C154.7 232 144 242.7 144 256C144 269.3 154.7 280 168 280H232V344C232 357.3 242.7 368 256 368z"/></svg>
+            </button>
+        </div>
+        <label class="js--character-select--label" for="">
+            <input type="checkbox" name="character" value="" class="sr-only tick-select__checkbox character-select__input js--character-select--input">
+            <span class="tick-select__highlight character-select__image-wrapper">
+                <img src="" alt="" width="177" height="124" aria-hidden="true" class="tick-select__icon character-select__image js--character-select--image" loading="lazy">
+            </span>
+            <span class="character-select__name js--character-select--name"></span>
+            <span class="character-select__ability js--character-select--ability"></span>
+        </label>
+    </div>
+</template>
+
+<template id="player-name-template">
+    <option class="js--player-name--option">
+</template>
+</li>
+        <li class="setup-steps__item"><button type="button" class="setup-step" id="qr-code-button" data-dialog="#qr-code-dialog" disabled>
+    <span class="setup-step__number" aria-hidden="true">3</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 19.5h1M19.5 14h1"/></svg>
+    <span class="setup-step__label">Character Sheet</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--hide-background" id="qr-code-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-415844657" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-415844657" class="dialog__title">Character sheet</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <p>Scan this QR code to see the character sheet</p>
+        <a href="sheet.html" target="_blank" rel="noopener noreferrer" id="qr-code-link" disabled>
+            <span id="qr-code" class="qr"></span>
+        </a>
+
+        <p class="mt-4" id="include-groups">Include:</p>
+        <div class="slot slot--2">
+            <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="include-travellers"
+        id="include-travellers"                            aria-describedby="include-groups"
+                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="include-travellers" class="switch__label">Travellers</label>
+</div>
+
+            <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="include-fabled"
+        id="include-fabled"                            aria-describedby="include-groups"
+                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="include-fabled" class="switch__label">Fabled</label>
+</div>
+
+        </div>
+    </div>
+    </div>
+</dialog>
+</li>
+    </ol>
+    <div class="setup-steps setup-steps--minor">
+        <button type="button" class="setup-step setup-step--minor" id="clear-cache-button" data-dialog="#clear-cache">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
+    <span class="setup-step__label">Clear Cache</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="clear-cache" data-dialog-hide-on="backdrop" aria-described-by="header-220563876" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-220563876" class="dialog__title">Clear Cache</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <form id="cache-form">
+
+            <p>
+                <span class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear-all"
+        id="clear-all"                        checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-all" class="switch__label">Clear everything</label>
+</span>
+
+                <small class="d-block">Turning this off will allow individual parts of the cache to be cleared.</small>
+            </p>
+
+            <ul id="clear-individual" class="no-list mb-4 p-2 bd-dark" hidden>
+                                                    <li>
+                        <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear"
+        id="clear-characters"        value="characters"                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-characters" class="switch__label">Clear edition</label>
+</div>
+
+                        <small class="d-block">The edition, or script, that's been selected and loaded.</small>
+                    </li>
+                                    <li>
+                        <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear"
+        id="clear-tokens"        value="tokens"                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-tokens" class="switch__label">Clear tokens</label>
+</div>
+
+                        <small class="d-block">The position of the tokens in the grimoire.</small>
+                    </li>
+                                    <li>
+                        <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear"
+        id="clear-inputs"        value="inputs"                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-inputs" class="switch__label">Clear inputs</label>
+</div>
+
+                        <small class="d-block">User settings for this website.</small>
+                    </li>
+                                    <li>
+                        <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear"
+        id="clear-details"        value="details"                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-details" class="switch__label">Clear open/closed</label>
+</div>
+
+                        <small class="d-block">Which sections are open or closed.</small>
+                    </li>
+                                    <li>
+                        <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear"
+        id="clear-infoTokens"        value="infoTokens"                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-infoTokens" class="switch__label">Clear custom info tokens</label>
+</div>
+
+                        <small class="d-block">The custom info tokens that have been added.</small>
+                    </li>
+                                    <li>
+                        <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear"
+        id="clear-names"        value="names"                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-names" class="switch__label">Clear names</label>
+</div>
+
+                        <small class="d-block">The player names suggestions.</small>
+                    </li>
+                                    <li>
+                        <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear"
+        id="clear-height"        value="height"                checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-height" class="switch__label">Clear pad height</label>
+</div>
+
+                        <small class="d-block">The height of the pad in the grimoire.</small>
+                    </li>
+                            </ul>
+
+            <p>
+                <span class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="clear-refresh"
+        id="clear-refresh"                        checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="clear-refresh" class="switch__label">Refresh afterwards</label>
+</span>
+
+                <small class="d-block">Refreshing will load in new data for anything that's been cleared.</small>
+            </p>
+
+            <p id="token-warning"><small><strong>Warning:</strong> any tokens that have been placed on the grimoire will be forgotten.</small></p>
+            <p id="info-token-warning"><small><strong>Warning:</strong> any custom info tokens will be forgotten.</small></p>
+            <p><button type="submit" class="button">Clear Cache</button></p>
+
+        </form>
+    </div>
+    </div>
+</dialog>
+    </div>
+            </div>
+</details>
+            
+            
+<details data-view="grimoire" class="details app-section" id="grimoire">
+    <summary class="details__summary">
+        <h2 class="details__heading">Grimoire</h2>
+    </summary>
+    <div class="details__body">
+            <div class="pad-wrapper">
+        <div class="pad pad--growable js--pad"></div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" class="pad-wrapper__icon"><!--! Font Awesome Pro 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path fill="currentColor" d="M246.6 361.4C252.9 367.6 256 375.8 256 384s-3.125 16.38-9.375 22.62l-96 96c-12.5 12.5-32.75 12.5-45.25 0l-96-96c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L96 402.8v-293.5L54.63 150.6c-12.5 12.5-32.75 12.5-45.25 0s-12.5-32.75 0-45.25l96-96c12.5-12.5 32.75-12.5 45.25 0l96 96C252.9 111.6 256 119.8 256 128s-3.125 16.38-9.375 22.62c-12.5 12.5-32.75 12.5-45.25 0L160 109.3v293.5l41.38-41.38C213.9 348.9 234.1 348.9 246.6 361.4z"/></svg>
+    </div>
+
+    <ul class="toolbar" aria-label="Grimoire">
+        <li class="toolbar__item"><button type="button" class="tool" id="add-token" data-dialog="#character-list" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span class="tool__label">Add token</span></button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="character-list" data-dialog-hide-on="backdrop" aria-described-by="header-1146304419" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1146304419" class="dialog__title">Select Character</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <ul id="character-list__list" class="button-list button-list--reminder character-list"></ul>
+    </div>
+    </div>
+</dialog>
+
+<template id="character-list-template">
+    <li class="js--character-list--item">
+        <button type="button" class="no-btn w-full js--character-list--button">
+            <span class="character-list__token js--character-list--token"></span>
+        </button>
+    </li>
+</template>
+</li>
+        <li class="toolbar__item"><button type="button" class="tool" id="add-reminder" data-dialog="#reminder-list" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg><span class="tool__label">Add reminder</span></button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="reminder-list" data-dialog-hide-on="backdrop" aria-described-by="header-838799601" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-838799601" class="dialog__title">Select Reminder</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <ul id="reminder-list__list" class="button-list button-list--reminder"></ul>
+    <p class="switch mt-4">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show"
+        id="show-all-reminders"        value="all-reminders"                    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-all-reminders" class="switch__label">Show all reminders</label>
+</p>
+
+    <p class="switch mt-4 mb-0">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="multiple"
+        id="multiple-reminders"        value="multiple-reminders"                    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="multiple-reminders" class="switch__label">Add multiple</label>
+</p>
+
+    <button type="button" class="button w-full mt-4 js--reminder-list--multiple" hidden>Add all</button>
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="toolbar__item"><button type="button" class="tool" id="add-traveller" data-dialog="#traveller-list" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2.5-7.5 3 3V21M12 13.5l1-5 3.5 3 2.5.5M13 8.5l-3.5 2-1 3.5"/><path d="M6 21l2-6"/></svg><span class="tool__label">Add traveller</span></button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="traveller-list" data-dialog-hide-on="backdrop" aria-described-by="header-1921624590" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1921624590" class="dialog__title">Travellers</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <ul id="traveller-list__list" class="filter-list button-list button-list--reminder"></ul>
+        <p class="switch mt-4">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show"
+        id="show-all-travellers"                            data-filter-list="#traveller-list__list"
+                    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-all-travellers" class="switch__label">Show all travellers</label>
+</p>
+
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="toolbar__item"><button type="button" class="tool" id="add-fabled" data-dialog="#fabled-list" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z"/><path d="M19 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span class="tool__label">Add fabled</span></button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="fabled-list" data-dialog-hide-on="backdrop" aria-described-by="header-874038766" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-874038766" class="dialog__title">Fabled</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <ul id="fabled-list__list" class="button-list button-list--reminder"></ul>
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="toolbar__item"><button type="button" class="tool" id="show-tokens" data-dialog="#token-list" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="tool__label">Show tokens</span></button>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="token-list" data-dialog-hide-on="backdrop" aria-described-by="header-1947186277" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1947186277" class="dialog__title">Characters</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <ul id="token-list__list" class="button-list button-list--reminder"></ul>
+    </div>
+    </div>
+</dialog>
+
+<template id="token-list-template">
+    <li class="js--token-list--item">
+        <button type="button" class="no-btn w-full js--token-list--button">
+            <span class="character-list__token js--token-list--token"></span>
+        </button>
+    </li>
+</template>
+</li>
+        <li class="toolbar__item"><button type="button" class="tool" id="export-game" data-dialog="#game-export"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg><span class="tool__label">Export game</span></button>
+
+    
+    
+
+        
+<dialog class="dialog dialog--hide-background" id="game-export" data-dialog-hide-on="" aria-described-by="header-1520231989" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1520231989" class="dialog__title">Export game</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <p>Generate a QR code so that the game data can be imported into <a href="https://the-grim.netlify.app/" target="_blank" rel="noopener noreferrer">The Grim</a>.</p>
+        <p>
+            <button type="button" class="button" id="export-trigger">
+                <span class="button__text">Generate QR code</span>
+                <span class="button__loader" role="progressbar" aria-valuetext="Loading" aria-busy="false" aria-live="assertive" aria-valuemin="0" aria-valuemax="1">
+                    <span class="loader" aria-hidden="true"></span>
+                </span>
+            </button>
+        </p>
+        <div id="export-holder" hidden>
+            <img src="" alt="" id="export-image" width="148" height="148" class="mx-auto">
+        </div>
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="toolbar__item"><button type="button" class="tool" id="reset-height"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17l3.5 3.5 3.5-3.5"/><path d="M4 3.5h3M4 20.5h3M17 3.5h3M17 20.5h3"/></svg><span class="tool__label">Reset pad height</span></button></li>
+        <li class="toolbar__item"><button type="button" class="tool tool--danger" id="clear-grimoire" data-confirm="Are you sure you want to clear all the tokens?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M4 6.5h16M9.5 6.5V4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/><path d="M6 6.5l1 13a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5l1-13"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg><span class="tool__label">Clear Grimoire</span></button></li>
+    </ul>
+
+    <div class="pad pad--bluffs bluffs">
+    <div class="carousel" id="demon-bluffs-group"></div>
+    <ul class="button-list mt-4">
+        <li><button type="button" class="button button--full-height" id="show-all-bluffs" data-title="Demon&#x20;Bluffs">Show all bluffs</button></li>
+        <li><button type="button" class="button button--full-height" id="add-bluffs">Add bluffs</button></li>
+    </ul>
+</div>
+
+<template id="demon-bluffs-template">
+    <div class="carousel__item js--demon-bluffs--group">
+        <form class="settable-title bluffs__heading pad__title">
+            <h3 class="settable-title__title bluffs__title js--settable-title--title">Demon Bluffs</h3>
+            <input type="text" class="settable-title__input bluffs__input js--settable-title--input" list="bluffs-title-list" hidden>
+            <datalist id="bluffs-title-list">
+                <option value="Demon&#x20;Bluffs" class="js--settable-title--start">
+                <option value="Demon&#x20;Bluffs" class="js--settable-title--previous">
+            </datalist>
+
+            <button type="button" class="bluffs__remove no-btn js--demon-bluffs--remove" aria-label="Remove">
+                <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512" aria-hidden="true"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path style="fill: currentColor;" d="M135.2 17.7C140.6 6.8 151.7 0 163.8 0H284.2c12.1 0 23.2 6.8 28.6 17.7L320 32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 96 0 81.7 0 64S14.3 32 32 32h96l7.2-14.3zM32 128H416V448c0 35.3-28.7 64-64 64H96c-35.3 0-64-28.7-64-64V128zm96 64c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16z"/></svg>
+            </button>
+        </form>
+        <div class="bluffs__list">
+                            <button type="button" data-index="0" class="token token--bluff js--demon-bluffs--bluff" data-token="character" data-bluff-dialog="#bluff-show"></button>
+                            <button type="button" data-index="1" class="token token--bluff js--demon-bluffs--bluff" data-token="character" data-bluff-dialog="#bluff-show"></button>
+                            <button type="button" data-index="2" class="token token--bluff js--demon-bluffs--bluff" data-token="character" data-bluff-dialog="#bluff-show"></button>
+                    </div>
+    </div>
+</template>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="bluff-show" data-dialog-hide-on="backdrop" aria-described-by="header-463082858" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-463082858" class="dialog__title"><span id="bluff-show-name" data-no-character="Empty">Token</span></h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <p id="bluff-show-ability" class="character-show__ability"></p>
+    <p id="bluff-show-orphan"><strong class="character-show__orphan">Warning: this character is not on the current script.</strong></p>
+    <ul class="button-list">
+        <li><button type="button" class="button" id="bluff-show-token">Show</button></li>
+        <li><button type="button" class="button" data-dialog="#bluff-list">Change</button></li>
+    </ul>
+    </div>
+    </div>
+</dialog>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="bluff-list" data-dialog-hide-on="backdrop" aria-described-by="header-1292238872" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1292238872" class="dialog__title">Select Bluff</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <ul id="character-list__bluffs" class="button-list button-list--reminder character-list mb-4"></ul>
+
+    <ul class="no-list">
+        <li class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show"
+        id="show-existing"        value="existing"                    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-existing" class="switch__label">Show existing characters</label>
+</li>
+
+        <li class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show"
+        id="show-travellers"        value="traveller"                    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-travellers" class="switch__label">Show travellers</label>
+</li>
+
+        <li class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show"
+        id="show-evil"        value="evil"                    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-evil" class="switch__label">Show evil characters</label>
+</li>
+
+    </ul>
+
+    </div>
+    </div>
+</dialog>
+
+    <details id="grimoire-settings" class="card card--collapsible mt-4">
+        <summary class="card__title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon card__icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></svg><span>Token Settings</span></summary>
+        <div class="card__body">
+
+            <div class="mt-4">
+                <div class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show-night-order"
+        id="show-night-order"                        checked    >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-night-order" class="switch__label">Show night order</label>
+</div>
+
+            </div>
+
+            <div class="mt-4">
+                <div class="range ">
+    <label for="token-size" class="range__label">Character token size</label>
+    <input
+        type="range"
+        name="token-size"
+        id="token-size"
+        class="range__input"
+        min="0.5"        max="2"        step="0.1"        value="1"        data-output="#token-size-output"    >
+            <output id="token-size-output" class="range__output">1</output>
+    </div>
+
+            </div>
+            <div class="mt-4">
+                <div class="range ">
+    <label for="reminder-size" class="range__label">Reminder token size</label>
+    <input
+        type="range"
+        name="reminder-size"
+        id="reminder-size"
+        class="range__input"
+        min="0.5"        max="2"        step="0.1"        value="1"        data-output="#reminder-size-output"    >
+            <output id="reminder-size-output" class="range__output">1</output>
+    </div>
+
+            </div>
+
+        </div>
+    </details>
+
+        </div>
+</details>
+
+<template id="token-template">
+    <button type="button" class="token token--movable js--token--wrapper"></button>
+</template>
+
+<template id="character-template">
+    <span class="character js--character js--character--leaves">
+        <span class="character__image">
+            <img src="" alt="" class="character__icon js--character--image" width="177" height="124" loading="lazy">
+        </span>
+        <svg viewBox="0 0 150 150" class="character__text">
+            <path d="M 13 75 C 13 160, 138 160, 138 75" id="curve" fill="transparent"></path>
+            <text width="150" x="66.6%" text-anchor="middle" class="character__name">
+                <textPath xlink:href="#curve" style="fill: currentColor;" class="js--character--name"></textPath>
+            </text>
+        </svg>
+        <span class="character__shroud">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="character__ghost-vote"><!--! Font Awesome Pro 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path fill="currentColor" d="M96 80c0-26.5 21.5-48 48-48H432c26.5 0 48 21.5 48 48V384H96V80zm313 47c-9.4-9.4-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L409 161c9.4-9.4 9.4-24.6 0-33.9zM0 336c0-26.5 21.5-48 48-48H64V416H512V288h16c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V336z"/></svg>
+        </span>
+        <span class="character__player-name js--character--player-name"></span>
+    </span>
+</template>
+
+<template id="reminder-list-template">
+    <li class="tick-select reminder-list__item js--reminder-list--item">
+        <input type="checkbox" class="tick-select__checkbox reminder-list__checkbox sr-only js--reminder-list--checkbox">
+        <button type="button" class="tick-select__highlight reminder-list__button no-btn js--reminder-list--button"></button>
+    </li>
+</template>
+
+<template id="reminder-template">
+    <span class="tick-select__icon reminder">
+        <span class="reminder__image">
+            <img src="" alt="" class="reminder__icon js--reminder--image" width="177" height="124" loading="lazy">
+        </span>
+        <svg viewBox="0 0 150 150" class="reminder__text">
+            <path d="M 13 75 C 13 -10, 138 -10, 138 75" id="curve-top" fill="transparent"></path>
+            <text width="150" x="66.6%" text-anchor="middle" class="reminder__name" dominant-baseline="hanging">
+                <textPath xlink:href="#curve-top" style="fill: currentColor;" class="js--reminder--name"></textPath>
+            </text>
+        </svg>
+        <svg viewBox="0 0 150 150" class="reminder__text">
+            <path d="M 13 75 C 13 160, 138 160, 138 75" id="curve-base" fill="transparent"></path>
+            <text width="150" x="66.6%" text-anchor="middle" class="reminder__name">
+                <textPath xlink:href="#curve-base" style="fill: currentColor;" class="js--reminder--text"></textPath>
+            </text>
+        </svg>
+    </span>
+</template>
+
+    
+    
+
+        
+<dialog class="dialog dialog--hide-background" id="token" data-dialog-hide-on="" aria-described-by="header-2060695128" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-2060695128" class="dialog__title">        <form class="settable-title" data-multiple="Characters">
+            <span class="settable-title__title js--settable-title--title">Token</span>
+            <input type="text" class="settable-title__input settable-title__input--full js--settable-title--input" list="token-title-list" hidden>
+            <datalist id="token-title-list">
+                <option value="Token" class="js--settable-title--start">
+                <option value="Token" class="js--settable-title--previous">
+                <option value="Characters">
+                <option value="Demon&#x20;Bluffs">
+            </datalist>
+        </form>
+    </h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <ul class="token-display js--token--holder"></ul>
+        <p class="token-display__additional mt-4">
+            <button type="button" class="button js--token--add">Add token</button>
+        </p>
+    </div>
+    </div>
+</dialog>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="character-show" data-dialog-hide-on="backdrop" aria-described-by="header-1293864437" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1293864437" class="dialog__title"><span id="character-show-name">Token</span></h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <p id="character-show-ability" class="character-show__ability"></p>
+    <p id="character-show-orphan" hidden><strong class="character-show__orphan">Warning: this character is not on the current script.</strong></p>
+    <ul class="button-list">
+        <li><button type="button" class="button button--full-height" id="character-show-token">Show</button></li>
+        <li><button type="button" class="button button--full-height" id="character-shroud-toggle">Shroud</button></li>
+        <li><button type="button" class="button button--full-height" id="character-rotate">Rotate</button></li>
+        <li><button type="button" class="button button--full-height" id="character-reminder">Reminder</button></li>
+        <li><button type="button" class="button button--full-height" id="character-replace">Replace</button></li>
+        <li><button type="button" class="button button--full-height" id="character-ghost-vote">Ghost vote</button></li>
+    </ul>
+
+    <p class="mt-4">
+        <label for="character-name-input" class="d-block text-small">What is the name of this player?</label>
+        <input type="text" class="input" name="character-name-input" id="character-name-input" list="character-name-input-options">
+        <datalist id="character-name-input-options"></datalist>
+        <button type="button" class="button mt-2" id="character-name">Set player name</button>
+    </p>
+
+    <p class="mt-4"><small>Most recently added reminders:</small></p>
+    <ul id="character-show-reminders" class="button-list button-list--reminder is-show-all"></ul>
+    <p class="mt-4"><button type="button" class="button button--warning" id="character-remove">Remove token</button></p>
+    </div>
+    </div>
+</dialog>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="reminder-show" data-dialog-hide-on="backdrop" aria-described-by="header-1082042351" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1082042351" class="dialog__title"><span id="reminder-show-name">Reminder</span></h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">    <div id="reminder-show-token" class="character-show__token"></div>
+    <p id="reminder-show-orphan" class="mt-4" hidden><strong class="character-show__orphan">Warning: this character is not on the current script.</strong></p>
+    <p class="mt-4"><button type="button" class="button button--warning" id="reminder-remove">Remove</button></p>
+    </div>
+    </div>
+</dialog>
+
+<template id="token-entry-template">
+    <li class="token-display__item js--token--item">
+        <div class="js--token--show"></div>
+        <p class="character-show__ability mt-4 js--token--ability"></p>
+        <button type="button" class="token-display__remove js--token--remove" aria-label="Remove">
+            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512" aria-hidden="true"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path style="fill: currentColor;" d="M135.2 17.7C140.6 6.8 151.7 0 163.8 0H284.2c12.1 0 23.2 6.8 28.6 17.7L320 32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 96 0 81.7 0 64S14.3 32 32 32h96l7.2-14.3zM32 128H416V448c0 35.3-28.7 64-64 64H96c-35.3 0-64-28.7-64-64V128zm96 64c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16z"/></svg>
+        </button>
+    </li>
+</template>
+
+            
+            
+<details data-view="night" class="details app-section" id="night-order">
+    <summary class="details__summary">
+        <h2 class="details__heading">Night Order</h2>
+    </summary>
+    <div class="details__body">
+            <div class="segmented" role="tablist">
+        <button type="button" class="segmented__option is-active" role="tab" aria-selected="true" data-night-tab="0">First night</button>
+        <button type="button" class="segmented__option" role="tab" aria-selected="false" data-night-tab="1">Other nights</button>
+    </div>
+    <div class="carousel night-carousel js--night-order--carousel">
+                        <div class="carousel__item">
+            <div class="sidebar sidebar--full ">
+                <p class="sidebar__side"><span class="sidebar__side-content">First night</span></p>
+                <div class="sidebar__body">
+                    <ol id="first-night" class="night-order"></ol>
+                </div>
+            </div>
+        </div>
+                <div class="carousel__item">
+            <div class="sidebar sidebar--full sidebar--reverse">
+                <p class="sidebar__side"><span class="sidebar__side-content">Other nights</span></p>
+                <div class="sidebar__body">
+                    <ol id="other-nights" class="night-order"></ol>
+                </div>
+            </div>
+        </div>
+            </div>
+    <div class="d-none">
+        <input type="checkbox" name="night-order" id="night-order-swiped" value="on" aria-label="Show other nights" tabindex="-1">
+    </div>
+    <p class="hint">Swipe to change nights.</p>
+    <div class="card card--flat settings-list">
+    <p class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show-dead"
+        id="show-dead"                            >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-dead" class="switch__label">Show dead characters</label>
+</p>
+
+    <p class="switch ">
+    <span class="switch__input">
+        <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show-all"
+        id="show-all"                            >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+    </span>
+    <label for="show-all" class="switch__label">Show characters not in play</label>
+</p>
+
+    </div>
+        </div>
+</details>
+
+<template id="night-info-template">
+    <li class="night-order__item js--night-info--wrapper">
+        <div class="night-order__heading">
+            <div>
+                <img src="" alt="" class="night-order__icon js--night-info--icon" loading="lazy">
+            </div>
+            <p class="night-order__role js--night-info--role"></p>
+            <span class="night-order__player-name js--night-info--player-name"></span>
+        </div>
+        <p class="night-order__ability js--night-info--ability"></p>
+    </li>
+</template>
+        
+    
+            
+<details data-view="info" class="details app-section" id="info-tokens">
+    <summary class="details__summary">
+        <h2 class="details__heading">Info Tokens</h2>
+    </summary>
+    <div class="details__body">
+            <ul class="button-list" id="info-token-button-holder" data-info-tokens='[{"id":"isdemon","colour":"red","markup":"This is the <strong>Demon</strong>"},{"id":"isminion","colour":"red","markup":"These are your <strong>Minions</strong>"},{"id":"notinplay","colour":"blue","markup":"These characters are <strong>not in play</strong>"},{"id":"selectedyou","colour":"green","markup":"This character <strong>selected</strong> you"},{"id":"playeris","colour":"purple","markup":"<strong>This player</strong> is"},{"id":"youare","colour":"dark-purple","markup":"<strong>You</strong> are"},{"id":"useability","colour":"dark-orange","markup":"Use your <strong>ability</strong>?"},{"id":"makechoice","colour":"dark-orange","markup":"Make a <strong>choice</strong>"},{"id":"nominatetoday","colour":"orange","markup":"Did you <strong>nominate</strong> today?"},{"id":"votetoday","colour":"dark-orange","markup":"Did you <strong>vote</strong> today?"}]'></ul>
+    <h3 class="info-token-heading">Custom info tokens</h3>
+    <ul class="button-list" id="info-token-custom-holder">
+        <li>
+            <button type="button" class="button button--full-height" id="add-info-token">Add info token</button>
+        </li>
+    </ul>
+        </div>
+</details>
+
+<div id="info-token-dialog-holder"></div>
+
+<template id="info-token-button-template">
+    <li>
+        <button type="button" class="button button--full-height js--info-token--button"></button>
+    </li>
+</template>
+
+<template id="info-token-dialog-template">
+            
+
+
+
+<dialog class="dialog info-token js--info-token--dialog dialog--hide-background" data-dialog-hide-on="">
+    <div class="dialog__content">
+                <div class="dialog__body">        <button class="info-token__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+        <p class="info-token__text js--info-token--dialog-text"></p>
+        <div class="info-token__actions js--info-token--actions">
+            <button type="button" class="info-token__button" data-action="edit" aria-label="Edit info token">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path fill="currentColor" d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L362.3 51.7l97.9 97.9 30.1-30.1c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.8 15.7-7.4 21.9-13.5L437.7 172.3 339.7 74.3 172.4 241.7zM96 64C43 64 0 107 0 160V416c0 53 43 96 96 96H352c53 0 96-43 96-96V320c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H96z"/></svg>
+            </button>
+            <button type="button" class="info-token__button" data-action="delete" aria-label="Delete info token">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Pro 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path fill="currentColor" d="M160 400C160 408.8 152.8 416 144 416C135.2 416 128 408.8 128 400V192C128 183.2 135.2 176 144 176C152.8 176 160 183.2 160 192V400zM240 400C240 408.8 232.8 416 224 416C215.2 416 208 408.8 208 400V192C208 183.2 215.2 176 224 176C232.8 176 240 183.2 240 192V400zM320 400C320 408.8 312.8 416 304 416C295.2 416 288 408.8 288 400V192C288 183.2 295.2 176 304 176C312.8 176 320 183.2 320 192V400zM317.5 24.94L354.2 80H424C437.3 80 448 90.75 448 104C448 117.3 437.3 128 424 128H416V432C416 476.2 380.2 512 336 512H112C67.82 512 32 476.2 32 432V128H24C10.75 128 0 117.3 0 104C0 90.75 10.75 80 24 80H93.82L130.5 24.94C140.9 9.357 158.4 0 177.1 0H270.9C289.6 0 307.1 9.358 317.5 24.94H317.5zM151.5 80H296.5L277.5 51.56C276 49.34 273.5 48 270.9 48H177.1C174.5 48 171.1 49.34 170.5 51.56L151.5 80zM80 432C80 449.7 94.33 464 112 464H336C353.7 464 368 449.7 368 432V128H80V432z"/></svg>
+            </button>
+        </div>
+        </div>
+    </div>
+</dialog>
+</template>
+            
+            
+<details data-view="more" class="details app-section" id="jinxes">
+    <summary class="details__summary">
+        <h2 class="details__heading">Jinxes</h2>
+    </summary>
+    <div class="details__body">
+            <table class="jinxes">
+        <thead class="sr-only">
+            <tr>
+                <th scope="col">Target</th>
+                <th scope="col">Trick</th>
+                <th scope="col">Reason</th>
+            </tr>
+        </thead>
+        <tbody id="jinx-table"></tbody>
+    </table>
+
+    <p class="switch mt-4">
+        <span class="switch__input">
+            <span class="toggle-switch">
+    <input type="checkbox"
+        class="toggle-switch__input"
+        name="show-all-jinxes"
+        id="show-all-jinxes"                            >
+    <span class="toggle-switch__render" aria-hidden="true"></span>
+</span>
+
+        </span>
+        <label for="show-all-jinxes" class="switch__label">Show jinxes not in play</label>
+    </p>
+        </div>
+</details>
+
+<template id="jinx-table-template">
+    <tr class="jinxes__jinx js--jinx-table--jinx">
+        <td class="jinxes__cell">
+            <img class="jinxes__icon js--jinx-table--target">
+            <span class="jinxes__name js--jinx-table--target-name" aria-hidden="true"></span>
+        </td>
+        <td class="jinxes__cell">
+            <img class="jinxes__icon js--jinx-table--trick">
+            <span class="jinxes__name js--jinx-table--trick-name" aria-hidden="true"></span>
+        </td>
+        <td class="jinxes__cell jinxes__cell--text js--jinx-table--reason"></td>
+    </tr>
+</template>
+            
+            
+<details data-view="more" class="details app-section" id="storyteller-notes">
+    <summary class="details__summary">
+        <h2 class="details__heading">Storyteller Notes</h2>
+    </summary>
+    <div class="details__body">
+            <label for="st-notes">Notes</label>
+    <textarea name="st-notes" id="st-notes" class="input input--tall"></textarea>
+    <p><button type="button" id="clear-st-notes" class="button button--warning" data-warning="Are you sure you want to clear the notes?">Clear notes</button></p>
+        </div>
+</details>
+            
+            
+<details data-view="more" class="details app-section" id="acknowledgements">
+    <summary class="details__summary">
+        <h2 class="details__heading">Acknowledgements</h2>
+    </summary>
+    <div class="details__body">
+            <p><a href="https://bloodontheclocktower.com/" target="_blank" rel="noopener noreferrer">Blood on the Clocktower</a> is a trademark of Steven Medway and <a href="https://www.thepandemoniuminstitute.com/" target="_blank" rel="noopener noreferrer">The Pandemonium Institute</a>.</p>
+    <p>Night reminders and other auxiliary text written by <a href="http://bignose.whitetree.org/projects/botc/diy/" target="_blank" rel="noopener noreferrer">Ben Finney</a>.</p>
+    <p>Icons are taken from <a href="https://fontawesome.com/v5.15/icons" target="_blank" rel="noopener noreferrer">Font Awesome</a>.</p>
+    <p>Many images and data are taken from <a href="https://www.clocktower.online" target="_blank" rel="noopener noreferrer">Clocktower.online</a> and the <a href="https://bloodontheclocktower.com/" target="_blank" rel="noopener noreferrer">Blood on the Clocktower website</a>.</p>
+    <p>This is an unofficial virtual grimoire for Blood on the Clocktower. This project is free and the source code can be found on <a href="https://github.com/Skateside/pocket-grimoire" target="_blank" rel="noopener noreferrer">GitHub</a>. This project is not affiliated with the Pandemonium Institute. If you enjoy playing Blood on the Clocktower, <a href="https://bloodontheclocktower.com/buy" target="_blank" rel="noopener noreferrer">please consider buying your own grimoire</a> - as well as being more flexible than this digital version, it also supports the creators.</p>
+    <p>Noticed a bug or have an improvement suggestion? Let me know in the <a href="https://discord.gg/eU89j89" target="_blank" rel="noopener noreferrer">pocket-grimoire channel on the unofficial discord server</a> (my name on there is "Skateside") or <a href="https://github.com/Skateside/pocket-grimoire/issues" target="_blank" rel="noopener noreferrer">raise an issue in GitHub</a>.</p>
+    <p><small>Version <span id="version"></span></small></p>
+        </div>
+</details>
+        <div class="app-section app-section--plain" data-view="more">
+            <div class="community no-print">
+    <a href="https://bloodontheclocktower.com/pages/community-created-content-policy" target="_blank" class="community__link">
+        <img src="build/img/community-created.webp" alt="Community Created Content" width="300" height="113" class="community__badge">
+    </a>
+    <div class="community__text">
+        <small>Official role icons used with permission from The Pandemonium Institute.</small>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <nav class="app-nav" aria-label="Main">
+                <ul class="app-nav__list">
+                        <li class="app-nav__item">
+                <button type="button" class="app-nav__button" data-view-target="setup" aria-pressed="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon app-nav__icon" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+                    <span class="app-nav__label">Setup</span>
+                </button>
+            </li>
+                        <li class="app-nav__item">
+                <button type="button" class="app-nav__button" data-view-target="grimoire" aria-pressed="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon app-nav__icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="5.5" r="1.6"/><circle cx="18.2" cy="10" r="1.6"/><circle cx="15.8" cy="17.3" r="1.6"/><circle cx="8.2" cy="17.3" r="1.6"/><circle cx="5.8" cy="10" r="1.6"/></svg>
+                    <span class="app-nav__label">Grimoire</span>
+                </button>
+            </li>
+                        <li class="app-nav__item">
+                <button type="button" class="app-nav__button" data-view-target="night" aria-pressed="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon app-nav__icon" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+                    <span class="app-nav__label">Night Order</span>
+                </button>
+            </li>
+                        <li class="app-nav__item">
+                <button type="button" class="app-nav__button" data-view-target="info" aria-pressed="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon app-nav__icon" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="12" rx="2.5"/><path d="M8 20.5l4-4 4 4"/><path d="M8 9h8M8 12.5h5"/></svg>
+                    <span class="app-nav__label">Info Tokens</span>
+                </button>
+            </li>
+                        <li class="app-nav__item">
+                <button type="button" class="app-nav__button" data-view-target="more" aria-pressed="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon app-nav__icon" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg>
+                    <span class="app-nav__label">More</span>
+                </button>
+            </li>
+                    </ul>
+    </nav>
+
+</div>
+
+</main>
+
+<script>
+var URLS = {
+    homebrew: "\u0023",
+    url: "\u0023",
+    botc: "\u0023",
+    static: true,
+};
+
+var I18N = {
+    goodTeam: "Good\u0020team",
+    evilTeam: "Evil\u0020team",
+    emptyCharacterAbility: "This\u0020is\u0020an\u0020empty\u0020character.",
+    versionChange: "This\u0020app\u0020has\u0020updated\u0020its\u0020version.\u0020Because\u0020your\u0020data\u0020may\u0020not\u0020be\u0020correct,\u0020we\u0020recommend\u0020that\u0020you\u0020clear\u0020everything\u0020in\u0020the\u0020\u0022Clear\u0020Cache\u0022\u0020dialog.\u0020Press\u0020\u0022OK\u0022\u0020to\u0020open\u0020the\u0020dialog\u0020or\u0020\u0022Cancel\u0022\u0020to\u0020close\u0020this\u0020message.",
+    invalidScript: "The\u0020script\u0020format\u0020has\u0020not\u0020been\u0020recognised.",
+    noCharacters: "The\u0020script\u0020doesn\u0027t\u0020contain\u0020any\u0020recognised\u0020characters.",
+    customInfoToken: "What\u0020do\u0020you\u0020want\u0020your\u0020new\u0020info\u0020token\u0020to\u0020say\u003F\u0020Use\u0020\u002A\u002Adouble\u0020asterisks\u002A\u002A\u0020to\u0020emphasise\u0020text.",
+    bagDisabled: "Cannot\u0020add\u0020these\u0020characters\u0020to\u0020the\u0020bag\u003A\u0020\u007B0\u007D",
+    urlUnavailable: "That\u0020website\u0020didn\u0027t\u0020let\u0020the\u0020grimoire\u0020load\u0020the\u0020script\u0020directly.\u0020Download\u0020the\u0020script\u0020file\u0020and\u0020use\u0020\u0022Upload\u0020a\u0020custom\u0020script\u0022\u0020or\u0020\u0022Paste\u0020from\u0020clipboard\u0022\u0020instead.",
+    botcUnavailable: "Couldn\u0027t\u0020reach\u0020BotC\u0020Scripts\u0020from\u0020here.\u0020Open\u0020botcscripts.com,\u0020copy\u0020the\u0020script\u0027s\u0020JSON\u0020and\u0020use\u0020\u0022Paste\u0020from\u0020clipboard\u0022\u0020instead.",
+    qrTooBig: "This\u0020script\u0020is\u0020too\u0020big\u0020for\u0020a\u0020QR\u0020code.\u0020Tap\u0020here\u0020to\u0020open\u0020the\u0020character\u0020sheet,\u0020then\u0020share\u0020that\u0020page\u0027s\u0020link\u0020with\u0020your\u0020players.",
+    players: "Players",
+    townsfolk: "Townsfolk",
+    outsider: "Outsiders",
+    minion: "Minions",
+    demon: "Demons",
+};
+
+var ENVIRONMENT = "prod";
+var ASSET_BASE = "";</script>
+<script src="build/data/en_GB.js"></script>
+<script src="build/runtime.cebda5d7.js" defer></script><script src="build/736.a3addc2f.js" defer></script><script src="build/js/main.d30dbefd.js" defer></script>
+
+<script>
+(function (isDialogSupported, doc, link, script) {
+
+    if (isDialogSupported) {
+        return;
+    }
+
+    link = doc.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "build/css/dialog.css";
+    doc.head.append(link);
+
+    script = doc.createElement("script");
+    script.src = "build/js/dialog.js";
+    doc.body.append(script);
+
+}("showModal" in document.createElement("dialog"), document));
+</script>
+<script>
+// https://github.com/javan/form-request-submit-polyfill
+(function (prototype) {
+
+    if (typeof prototype.requestSubmit == "function") {
+        return;
+    }
+
+    prototype.requestSubmit = function (submitter) {
+
+        if (submitter) {
+
+            validateSubmitter(submitter, this)
+            submitter.click()
+
+        } else {
+
+            submitter = document.createElement("input")
+            submitter.type = "submit"
+            submitter.hidden = true
+            this.appendChild(submitter)
+            submitter.click()
+            this.removeChild(submitter)
+
+        }
+
+    }
+
+    function validateSubmitter(submitter, form) {
+        submitter instanceof HTMLElement || raise(TypeError, "parameter 1 is not of type 'HTMLElement'")
+        submitter.type == "submit" || raise(TypeError, "The specified element is not a submit button")
+        submitter.form == form || raise(DOMException, "The specified element is not owned by this form element", "NotFoundError")
+    }
+
+    function raise(errorConstructor, message, name) {
+        throw new errorConstructor("Failed to execute 'requestSubmit' on 'HTMLFormElement': " + message + ".", name)
+    }
+
+}(HTMLFormElement.prototype));
+</script>
+
+</body>
+</html>

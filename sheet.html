@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr">
+<head>
+
+
+
+<title>Character Sheet - Pocket Grimoire</title><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="copyright" content="Skateside">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Skateside">
+<meta name="revisit-after" content="30 days">
+<meta name="description" content="The character sheet for this edition of Blood on the Clocktower">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#110f14">
+
+<link rel="stylesheet" href="build/css/sheet.ab9b478d.css">
+</head>
+<body class="body-sheet">
+
+<main role="main" id="main">
+
+<header id="static-title" hidden>
+    <h1 id="title" class="title"></h1>
+</header>
+
+<template id="sheet-group">
+    <details class="details edition js--sheet-group--wrapper">
+        <summary class="details__summary">
+            <h2 class="details__heading">
+                <span class="edition__heading-text js--sheet-group--name"></span>
+            </h2>
+        </summary>
+        <div class="details__body">
+            <div class="edition__team js--sheet-group--contents"></div>
+        </div>
+    </details>
+</template>
+
+<template id="sheet-entry">
+    <div class="edition__role js--sheet-entry--wrapper">
+        <p class="edition__name js--sheet-entry--name"></p>
+        <div class="edition__icon">
+            <img src="" alt="" class="edition__image js--sheet-entry--image" width="177" height="124" aria-hidden="true" loading="lazy">
+        </div>
+        <div class="edition__ability js--sheet-entry--ability"></div>
+        <div class="edition__jinxes js--sheet-entry--jinxes"></div>
+    </div>
+</template>
+
+<template id="sheet-entry-jinx">
+    <div class="edition__jinx">
+        <img src="" alt="" title="" width="177" height="124" loading="lazy" class="js--sheet-entry-jinx--image">
+    </div>
+</template>
+
+<template id="sheet-jinx">
+    <div class="edition__role edition__role--jinx">
+        <div class="edition__icon edition__icon--target">
+            <img src="" alt="" width="177" height="124" loading="lazy" class="js--sheet-jinx--target">
+        </div>
+        <div class="edition__icon edition__icon--trick">
+            <img src="" alt="" width="177" height="124" loading="lazy" class="js--sheet-jinx--trick">
+        </div>
+        <div class="edition__ability js--sheet-jinx--ability"></div>
+    </div>
+</template>
+
+<div id="sheet-groups"></div>
+
+<p><small>* Each night except the first night.</small></p>
+
+<template id="breakdown-player">
+    <tr class="breakdown__row breakdown__row--[id] js--breakdown--row">
+        <th scope="row" class="breakdown__heading js--breakdown--heading"></th>
+        <th scope="col" class="breakdown__cell js--breakdown--cell"></th>
+    </tr>
+</template>
+<template id="breakdown-team">
+    <tr class="breakdown__row breakdown__row--[id] js--breakdown--row">
+        <th scope="row" class="breakdown__heading js--breakdown--heading"></th>
+        <td class="breakdown__cell js--breakdown--cell" data-count=""></td>
+    </tr>
+</template>
+
+<div class="breakdown no-print">
+    <table class="breakdown__table">
+        <caption class="sr-only">The numbers of each team for the number of players.</caption>
+        <tbody id="breakdown-body"></tbody>
+    </table>
+</div>
+
+<footer>
+    <p><button type="button" class="button" data-dialog="#qr-code-dialog">Get the QR code for this sheet</button></p>
+        <div class="community no-print">
+    <a href="https://bloodontheclocktower.com/pages/community-created-content-policy" target="_blank" class="community__link">
+        <img src="build/img/community-created.webp" alt="Community Created Content" width="300" height="113" class="community__badge">
+    </a>
+    <div class="community__text">
+        <small>Official role icons used with permission from The Pandemonium Institute.</small>
+    </div>
+</div>
+    <p><small><a href="https://bloodontheclocktower.com/" target="_blank" rel="noopener noreferrer">Blood on the Clocktower</a> is a trademark of Steven Medway and <a href="https://www.thepandemoniuminstitute.com/" target="_blank" rel="noopener noreferrer">The Pandemonium Institute</a></small></p>
+</footer>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="qr-code-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-244642055" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-244642055" class="dialog__title">Get this sheet</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <div id="qr-code" class="qr"></div>
+    </div>
+    </div>
+</dialog>
+
+</main>
+
+<script>
+var URLS = {
+    getGame: "\u0023",
+    static: true
+};
+var ASSET_BASE = "";
+var I18N = {
+    players: "Players",
+    townsfolk: "Townsfolk",
+    outsider: "Outsiders",
+    minion: "Minions",
+    demon: "Demons",
+    traveller: "Travellers",
+    fabled: "Fabled",
+    loric: "Loric",
+    jinx: "Jinx",
+    jinxes: "Jinxes",
+};
+</script>
+<script src="build/data/en_GB.js"></script>
+<script src="build/runtime.cebda5d7.js" defer></script><script src="build/736.a3addc2f.js" defer></script><script src="build/js/sheet.fbe96008.js" defer></script>
+
+<script>
+(function (isDialogSupported, doc, link, script) {
+
+    if (isDialogSupported) {
+        return;
+    }
+
+    link = doc.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "build/css/dialog.css";
+    doc.head.append(link);
+
+    script = doc.createElement("script");
+    script.src = "build/js/dialog.js";
+    doc.body.append(script);
+
+}("showModal" in document.createElement("dialog"), document));
+</script>
+<script>
+// https://github.com/javan/form-request-submit-polyfill
+(function (prototype) {
+
+    if (typeof prototype.requestSubmit == "function") {
+        return;
+    }
+
+    prototype.requestSubmit = function (submitter) {
+
+        if (submitter) {
+
+            validateSubmitter(submitter, this)
+            submitter.click()
+
+        } else {
+
+            submitter = document.createElement("input")
+            submitter.type = "submit"
+            submitter.hidden = true
+            this.appendChild(submitter)
+            submitter.click()
+            this.removeChild(submitter)
+
+        }
+
+    }
+
+    function validateSubmitter(submitter, form) {
+        submitter instanceof HTMLElement || raise(TypeError, "parameter 1 is not of type 'HTMLElement'")
+        submitter.type == "submit" || raise(TypeError, "The specified element is not a submit button")
+        submitter.form == form || raise(DOMException, "The specified element is not owned by this form element", "NotFoundError")
+    }
+
+    function raise(errorConstructor, message, name) {
+        throw new errorConstructor("Failed to execute 'requestSubmit' on 'HTMLFormElement': " + message + ".", name)
+    }
+
+}(HTMLFormElement.prototype));
+</script>
+
+</body>
+</html>
