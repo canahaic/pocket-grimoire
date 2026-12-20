@@ -23,7 +23,7 @@
 <meta name="msapplication-TileColor" content="#da532c">
 <meta name="theme-color" content="#110f14">
 
-<link rel="stylesheet" href="build/css/main.ba771df6.css">
+<link rel="stylesheet" href="build/css/main.e42ccb32.css">
 </head>
 <body class="body-grimoire">
 
@@ -33,6 +33,7 @@
     <header class="app-bar">
         <h1 class="app-bar__title">Pocket Grimoire</h1>
         <p class="app-bar__script" id="app-script-name" hidden></p>
+        <button type="button" class="live-pill" id="live-pill" data-dialog="#live-dialog" hidden><span class="live-dot"></span><span id="live-pill-count"></span></button>
     </header>
 
     <div class="app-views">
@@ -55,10 +56,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="edition-list" data-dialog-hide-on="backdrop" aria-described-by="header-1907121704" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="edition-list" data-dialog-hide-on="backdrop" aria-described-by="header-1063618892" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1907121704" class="dialog__title">Select Edition</h2>
+            <h2 id="header-1063618892" class="dialog__title">Select Edition</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -222,10 +223,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="character-select" data-dialog-hide-on="backdrop" aria-described-by="header-93171197" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="character-select" data-dialog-hide-on="backdrop" aria-described-by="header-1566265466" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-93171197" class="dialog__title">Select Characters</h2>
+            <h2 id="header-1566265466" class="dialog__title">Select Characters</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -407,10 +408,10 @@
     
 
         
-<dialog class="dialog dialog--hide-background" id="character-choice" data-dialog-hide-on="" aria-described-by="header-1266846335" tabindex="-1">
+<dialog class="dialog dialog--hide-background" id="character-choice" data-dialog-hide-on="" aria-described-by="header-802294939" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1266846335" class="dialog__title">Select Your Character</h2>
+            <h2 id="header-802294939" class="dialog__title">Select Your Character</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -436,10 +437,10 @@
     
 
         
-<dialog class="dialog dialog--hide-background" id="character-decision" data-dialog-hide-on="" aria-described-by="header-2090151525" tabindex="-1">
+<dialog class="dialog dialog--hide-background" id="character-decision" data-dialog-hide-on="" aria-described-by="header-1861229368" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-2090151525" class="dialog__title">Remember Your Character</h2>
+            <h2 id="header-1861229368" class="dialog__title">Remember Your Character</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -495,10 +496,10 @@
     
     
         
-<dialog class="dialog dialog--hide-background" id="qr-code-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-1676940457" tabindex="-1">
+<dialog class="dialog dialog--hide-background" id="qr-code-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-1313342494" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1676940457" class="dialog__title">Character sheet</h2>
+            <h2 id="header-1313342494" class="dialog__title">Character sheet</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -546,8 +547,88 @@
 </dialog>
 </li>
     </ol>
-    <div class="setup-steps setup-steps--minor">
-        <button type="button" class="setup-step setup-step--minor" id="clear-cache-button" data-dialog="#clear-cache">
+    <ul class="setup-steps setup-steps--minor">
+        <li class="setup-steps__item"><button type="button" class="setup-step setup-step--minor" id="players-button" data-dialog="#players-dialog">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.75" cy="6.5" r="1.1"/><circle cx="4.75" cy="12" r="1.1"/><circle cx="4.75" cy="17.5" r="1.1"/></svg>
+    <span class="setup-step__label">Player list <span class="setup-step__meta" id="players-count"></span></span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+    
+    
+
+        
+<dialog class="dialog dialog--blur-background" id="players-dialog" data-dialog-hide-on="" aria-described-by="header-859527207" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-859527207" class="dialog__title">Player list</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <p class="hint">One name per line, in the order people sit (clockwise). It's saved on this device for your next game.</p>
+        <textarea id="players-text" class="input" rows="10" placeholder="Greg&#10;Kathy&#10;Ana"></textarea>
+        <div class="button-list mt-4">
+            <button type="button" class="button" id="players-save">Save list</button>
+            <button type="button" class="button button--secondary" id="players-apply">Name the grimoire</button>
+        </div>
+        <p class="hint mt-4" id="players-status" role="status">“Name the grimoire” writes the names onto the tokens clockwise from the top. The number of players is also used when you select characters.</p>
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="setup-steps__item"><button type="button" class="setup-step setup-step--minor" id="live-button" data-dialog="#live-dialog">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+    <span class="setup-step__label">Players' phones <span class="setup-step__meta" id="live-summary"></span></span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+        
+    
+
+        
+<dialog class="dialog live-dialog dialog--blur-background" id="live-dialog" data-dialog-hide-on="" aria-described-by="header-268963546" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-268963546" class="dialog__title">Players’ phones</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <div id="live-body" class="night-helper__body"></div>
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="setup-steps__item"><button type="button" class="setup-step setup-step--minor" id="join-game-button" data-dialog="#join-game-dialog">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+    <span class="setup-step__label">Join a game as a player</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+    
+    
+
+        
+<dialog class="dialog dialog--blur-background" id="join-game-dialog" data-dialog-hide-on="" aria-described-by="header-2029741495" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-2029741495" class="dialog__title">Join a game</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <form id="join-game-form" class="night-helper__body" action="player.html" method="get" autocomplete="off">
+            <p class="hint">Playing, not storytelling? Enter the code the storyteller gives you.</p>
+            <label for="join-game-code" class="mt-4">Game code</label>
+            <input type="text" class="input player-form__code" id="join-game-code" name="game" required maxlength="9" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEF">
+            <button type="submit" class="button mt-4">Open the player screen</button>
+        </form>
+    </div>
+    </div>
+</dialog>
+</li>
+        <li class="setup-steps__item"><button type="button" class="setup-step setup-step--minor" id="clear-cache-button" data-dialog="#clear-cache">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__icon" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
     <span class="setup-step__label">Clear Cache</span>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon setup-step__chevron" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
@@ -557,10 +638,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="clear-cache" data-dialog-hide-on="backdrop" aria-described-by="header-531106561" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="clear-cache" data-dialog-hide-on="backdrop" aria-described-by="header-683974528" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-531106561" class="dialog__title">Clear Cache</h2>
+            <h2 id="header-683974528" class="dialog__title">Clear Cache</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -733,7 +814,8 @@
     </div>
     </div>
 </dialog>
-    </div>
+</li>
+    </ul>
             </div>
 </details>
             
@@ -754,10 +836,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="character-list" data-dialog-hide-on="backdrop" aria-described-by="header-407573960" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="character-list" data-dialog-hide-on="backdrop" aria-described-by="header-1400400646" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-407573960" class="dialog__title">Select Character</h2>
+            <h2 id="header-1400400646" class="dialog__title">Select Character</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -781,10 +863,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="reminder-list" data-dialog-hide-on="backdrop" aria-described-by="header-373013027" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="reminder-list" data-dialog-hide-on="backdrop" aria-described-by="header-833130132" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-373013027" class="dialog__title">Select Reminder</h2>
+            <h2 id="header-833130132" class="dialog__title">Select Reminder</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -824,16 +906,19 @@
 </dialog>
 </li>
         <li class="toolbar__item"><button type="button" class="tool" id="open-bluffs" data-dialog="#bluffs-dialog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M4 5.5c5 1.6 11 1.6 16 0v5c0 5-3.6 9-8 9s-8-4-8-9z"/><path d="M8 11c.8-.7 1.7-.7 2.5 0M13.5 11c.8-.7 1.7-.7 2.5 0M9.5 15c1.6 1 3.4 1 5 0"/></svg><span class="tool__label">Demon Bluffs</span></button></li>
+        <li class="toolbar__item"><button type="button" class="tool" id="check-grimoire" data-dialog="#check-dialog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span class="tool__label">Check</span></button></li>
+        <li class="toolbar__item"><button type="button" class="tool" id="arrange-grimoire"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.8"/><circle cx="20" cy="12" r="1.8"/><circle cx="12" cy="20" r="1.8"/><circle cx="4" cy="12" r="1.8"/></svg><span class="tool__label">Arrange</span></button></li>
+        <li class="toolbar__item"><button type="button" class="tool" id="anchor-grimoire" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon tool__icon--off" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon tool__icon--on" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="tool__label">Anchor</span></button></li>
         <li class="toolbar__item"><button type="button" class="tool" id="add-traveller" data-dialog="#traveller-list" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2.5-7.5 3 3V21M12 13.5l1-5 3.5 3 2.5.5M13 8.5l-3.5 2-1 3.5"/><path d="M6 21l2-6"/></svg><span class="tool__label">Add traveller</span></button>
 
     
     
     
         
-<dialog class="dialog dialog--blur-background" id="traveller-list" data-dialog-hide-on="backdrop" aria-described-by="header-634739031" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="traveller-list" data-dialog-hide-on="backdrop" aria-described-by="header-1515718257" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-634739031" class="dialog__title">Travellers</h2>
+            <h2 id="header-1515718257" class="dialog__title">Travellers</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -864,10 +949,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="fabled-list" data-dialog-hide-on="backdrop" aria-described-by="header-1945855360" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="fabled-list" data-dialog-hide-on="backdrop" aria-described-by="header-1489947238" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1945855360" class="dialog__title">Fabled</h2>
+            <h2 id="header-1489947238" class="dialog__title">Fabled</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -883,10 +968,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="token-list" data-dialog-hide-on="backdrop" aria-described-by="header-925950658" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="token-list" data-dialog-hide-on="backdrop" aria-described-by="header-872088418" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-925950658" class="dialog__title">Characters</h2>
+            <h2 id="header-872088418" class="dialog__title">Characters</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -905,32 +990,42 @@
 </template>
 </li>
         <li class="toolbar__item"><button type="button" class="tool" id="open-grimoire-settings" data-dialog="#grimoire-settings-dialog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></svg><span class="tool__label">Token Settings</span></button></li>
-        <li class="toolbar__item"><button type="button" class="tool" id="export-game" data-dialog="#game-export"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg><span class="tool__label">Export game</span></button>
+        <li class="toolbar__item"><button type="button" class="tool" id="export-game" data-dialog="#game-export"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon tool__icon" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 10 12 14.5 16.5 10"/><path d="M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg><span class="tool__label">Save / Load</span></button>
 
     
     
 
         
-<dialog class="dialog dialog--hide-background" id="game-export" data-dialog-hide-on="" aria-described-by="header-920369636" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="game-export" data-dialog-hide-on="" aria-described-by="header-1644396818" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-920369636" class="dialog__title">Export game</h2>
+            <h2 id="header-1644396818" class="dialog__title">Save or load a game</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
         </div>
-                <div class="dialog__body">        <p>Generate a QR code so that the game data can be imported into <a href="https://the-grim.netlify.app/" target="_blank" rel="noopener noreferrer">The Grim</a>.</p>
-        <p>
-            <button type="button" class="button" id="export-trigger">
-                <span class="button__text">Generate QR code</span>
-                <span class="button__loader" role="progressbar" aria-valuetext="Loading" aria-busy="false" aria-live="assertive" aria-valuemin="0" aria-valuemax="1">
-                    <span class="loader" aria-hidden="true"></span>
-                </span>
-            </button>
-        </p>
-        <div id="export-holder" hidden>
-            <img src="" alt="" id="export-image" width="148" height="148" class="mx-auto">
-        </div>
+                <div class="dialog__body">        <section class="night-section">
+            <h3 class="night-section__title">Save this game</h3>
+            <p class="hint">Everything: the grimoire, reminders, bluffs, notes, night number and connected phones. Open the file (or paste the code) on another device to carry on there.</p>
+            <div class="button-list">
+                <button type="button" class="button" id="save-download">Download file</button>
+                <button type="button" class="button button--secondary" id="save-share">Share…</button>
+                <button type="button" class="button button--secondary" id="save-copy">Copy as text</button>
+            </div>
+            <p class="hint" id="save-status" role="status"></p>
+        </section>
+        <section class="night-section mt-4">
+            <h3 class="night-section__title">Load a game</h3>
+            <p class="hint">This replaces the game on this device.</p>
+            <div class="file-upload">
+                <input type="file" id="load-file" class="file-upload__input" accept=".json,.txt,application/json,text/plain">
+                <label for="load-file" class="file-upload__render" data-value="Choose a saved game file" data-button="Browse"></label>
+            </div>
+            <label for="load-text" class="mt-4">…or paste a saved game</label>
+            <textarea id="load-text" class="input" rows="3" placeholder="Paste the text here"></textarea>
+            <button type="button" class="button mt-4" id="load-button">Load game</button>
+            <p class="hint" id="load-status" role="status"></p>
+        </section>
     </div>
     </div>
 </dialog>
@@ -945,10 +1040,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="bluffs-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-1479561907" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="bluffs-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-1386400774" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1479561907" class="dialog__title">Demon Bluffs</h2>
+            <h2 id="header-1386400774" class="dialog__title">Demon Bluffs</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -990,10 +1085,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="bluff-show" data-dialog-hide-on="backdrop" aria-described-by="header-10637020" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="bluff-show" data-dialog-hide-on="backdrop" aria-described-by="header-1256989684" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-10637020" class="dialog__title"><span id="bluff-show-name" data-no-character="Empty">Token</span></h2>
+            <h2 id="header-1256989684" class="dialog__title"><span id="bluff-show-name" data-no-character="Empty">Token</span></h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -1012,10 +1107,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="bluff-list" data-dialog-hide-on="backdrop" aria-described-by="header-642567165" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="bluff-list" data-dialog-hide-on="backdrop" aria-described-by="header-589768310" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-642567165" class="dialog__title">Select Bluff</h2>
+            <h2 id="header-589768310" class="dialog__title">Select Bluff</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -1073,12 +1168,46 @@
 
     
     
-    
+
         
-<dialog class="dialog dialog--blur-background" id="grimoire-settings-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-1370517998" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="check-dialog" data-dialog-hide-on="" aria-described-by="header-1351802226" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1370517998" class="dialog__title">Token Settings</h2>
+            <h2 id="header-1351802226" class="dialog__title">Check the grimoire</h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <div id="check-body" class="night-helper__body"></div>
+    </div>
+    </div>
+</dialog>
+
+        
+    
+
+        
+<dialog class="dialog night-helper death-dialog dialog--blur-background" id="death-dialog" data-dialog-hide-on="" aria-described-by="header-1127367265" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1127367265" class="dialog__title"><span id="death-title"></span></h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">        <div id="death-body" class="night-helper__body"></div>
+    </div>
+    </div>
+</dialog>
+
+    
+    
+    
+        
+<dialog class="dialog dialog--blur-background" id="grimoire-settings-dialog" data-dialog-hide-on="backdrop" aria-described-by="header-1615415015" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-1615415015" class="dialog__title">Token Settings</h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -1187,10 +1316,10 @@
     
 
         
-<dialog class="dialog dialog--hide-background" id="token" data-dialog-hide-on="" aria-described-by="header-90934757" tabindex="-1">
+<dialog class="dialog dialog--hide-background" id="token" data-dialog-hide-on="" aria-described-by="header-2072585649" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-90934757" class="dialog__title">        <form class="settable-title" data-multiple="Characters">
+            <h2 id="header-2072585649" class="dialog__title">        <form class="settable-title" data-multiple="Characters">
             <span class="settable-title__title js--settable-title--title">Token</span>
             <input type="text" class="settable-title__input settable-title__input--full js--settable-title--input" list="token-title-list" hidden>
             <datalist id="token-title-list">
@@ -1217,10 +1346,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="character-show" data-dialog-hide-on="backdrop" aria-described-by="header-201078206" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="character-show" data-dialog-hide-on="backdrop" aria-described-by="header-1540391040" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-201078206" class="dialog__title"><span id="character-show-name">Token</span></h2>
+            <h2 id="header-1540391040" class="dialog__title"><span id="character-show-name">Token</span></h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -1254,10 +1383,10 @@
     
     
         
-<dialog class="dialog dialog--blur-background" id="reminder-show" data-dialog-hide-on="backdrop" aria-described-by="header-1993282288" tabindex="-1">
+<dialog class="dialog dialog--blur-background" id="reminder-show" data-dialog-hide-on="backdrop" aria-described-by="header-234666331" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1993282288" class="dialog__title"><span id="reminder-show-name">Reminder</span></h2>
+            <h2 id="header-234666331" class="dialog__title"><span id="reminder-show-name">Reminder</span></h2>
             <div class="dialog__hide-wrapper">
                 <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
             </div>
@@ -1286,7 +1415,13 @@
         <h2 class="details__heading">Night Order</h2>
     </summary>
     <div class="details__body">
-            <button type="button" class="button night-start" id="night-helper-start">Step through the night</button>
+            <div class="night-progress">
+        <span class="night-progress__label">Night</span>
+        <button type="button" class="night-stepper__button night-progress__step" id="night-number-down" aria-label="Previous night">−</button>
+        <output class="night-progress__number" id="night-number">1</output>
+        <button type="button" class="night-stepper__button night-progress__step" id="night-number-up" aria-label="Next night">+</button>
+    </div>
+    <button type="button" class="button night-start" id="night-helper-start">Step through the night</button>
     <p class="hint night-start__hint">Or tap any character below to see what they learn.</p>
     <div class="segmented" role="tablist">
         <button type="button" class="segmented__option is-active" role="tab" aria-selected="true" data-night-tab="0">First night</button>
@@ -1352,10 +1487,10 @@
     
 
         
-<dialog class="dialog night-helper dialog--blur-background" id="night-helper" data-dialog-hide-on="" aria-described-by="header-1923188511" tabindex="-1">
+<dialog class="dialog night-helper dialog--blur-background" id="night-helper" data-dialog-hide-on="" aria-described-by="header-1528222746" tabindex="-1">
     <div class="dialog__content">
                 <div class="dialog__header">
-            <h2 id="header-1923188511" class="dialog__title">        <span class="night-helper__title">
+            <h2 id="header-1528222746" class="dialog__title">        <span class="night-helper__title">
             <img src="" alt="" class="night-helper__icon" id="night-helper-icon" hidden>
             <span id="night-helper-title"></span>
         </span>
@@ -1533,6 +1668,25 @@
         </div>
     </div>
 
+            
+    
+    
+        
+<dialog class="dialog character-info dialog--blur-background" id="character-info" data-dialog-hide-on="backdrop" aria-described-by="header-526597779" tabindex="-1">
+    <div class="dialog__content">
+                <div class="dialog__header">
+            <h2 id="header-526597779" class="dialog__title"><span class="night-helper__title"><img src="" alt="" class="night-helper__icon" id="character-info-icon"><span id="character-info-name"></span></span></h2>
+            <div class="dialog__hide-wrapper">
+                <button class="dialog__hide" type="button" aria-label="Close" data-dialog-hide>&times;</button>
+            </div>
+        </div>
+                <div class="dialog__body">            <p class="character-info__team" id="character-info-team"></p>
+            <p class="character-info__ability" id="character-info-ability"></p>
+            <div id="character-info-extra"></div>
+        </div>
+    </div>
+</dialog>
+
     <nav class="app-nav" aria-label="Main">
                 <ul class="app-nav__list">
                         <li class="app-nav__item">
@@ -1602,7 +1756,7 @@ var I18N = {
 var ENVIRONMENT = "prod";
 var ASSET_BASE = "";</script>
 <script src="build/data/en_GB.js"></script>
-<script src="build/runtime.cebda5d7.js" defer></script><script src="build/967.e2b024a4.js" defer></script><script src="build/js/main.ea43469b.js" defer></script>
+<script src="build/runtime.84b37e7b.js" defer></script><script src="build/967.8fc7fa3c.js" defer></script><script src="build/js/main.f9006f37.js" defer></script>
 
 <script>
 (function (isDialogSupported, doc, link, script) {

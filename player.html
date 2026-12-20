@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr">
+<head>
+
+
+
+<title>Player - Pocket Grimoire</title><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="copyright" content="Skateside">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Skateside">
+<meta name="revisit-after" content="30 days">
+<meta name="description" content="Join a Blood on the Clocktower game run with Pocket Grimoire.">
+
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#110f14">
+
+<link rel="stylesheet" href="build/css/main.e42ccb32.css">
+</head>
+<body class="body-grimoire body-player">
+
+<main role="main" id="main">
+<div class="player-app">
+
+    <header class="app-bar player-app__bar">
+        <h1 class="app-bar__title">Pocket Grimoire</h1>
+        <p class="app-bar__script" id="player-title" hidden></p>
+        <span class="live-dot" id="player-status" title="Connection"></span>
+    </header>
+
+    <div class="player-app__body">
+
+        
+        <section class="player-screen" id="join-screen" hidden>
+            <h2 class="player-screen__title">Join a game</h2>
+            <p class="hint">Ask the storyteller for the game code (or scan their QR code).</p>
+            <form id="join-form" class="card player-form" autocomplete="off">
+                <label for="join-code">Game code</label>
+                <input type="text" class="input player-form__code" id="join-code" required maxlength="9"
+                    autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="ABC-123">
+                <label for="join-name">Your name</label>
+                <input type="text" class="input" id="join-name" required maxlength="40" autocomplete="nickname" placeholder="How the storyteller knows you">
+                <button type="submit" class="button player-form__submit">Join</button>
+                <p class="player-form__error" id="join-error" hidden></p>
+            </form>
+        </section>
+
+        
+        <section class="player-screen player-screen--centred" id="wait-screen" hidden>
+            <div class="player-spinner" aria-hidden="true"></div>
+            <h2 class="player-screen__title">Hi <span class="js--player-name"></span>!</h2>
+            <p class="hint" id="wait-text">Waiting for the storyteller to add you to the game…</p>
+            <button type="button" class="night-reset js--leave">Leave</button>
+        </section>
+
+        
+        <section class="player-screen" id="game-screen" hidden>
+
+            <p class="player-hello">Playing as <strong class="js--player-name"></strong></p>
+
+            <div class="card player-character" id="character-card">
+                <p class="player-character__empty" id="character-empty">The storyteller hasn't sent your character yet.</p>
+                <button type="button" class="button" id="character-show" hidden>Show my character</button>
+                <p class="hint" id="character-hint" hidden>Shown for a few seconds - keep your screen to yourself.</p>
+            </div>
+
+            <div id="timed-note" class="card player-note" hidden>
+                <p>Information from the storyteller appears for <strong id="timed-seconds">15</strong> seconds, then disappears. Keep this page open.</p>
+            </div>
+
+            <section class="player-history" id="history" hidden>
+                <h2 class="player-history__title">What you've learned</h2>
+                <ol class="player-history__list" id="history-list"></ol>
+            </section>
+
+            <button type="button" class="night-reset js--leave player-leave">Leave this game</button>
+
+        </section>
+
+    </div>
+
+</div>
+
+<dialog class="dialog dialog--hide-background night-card player-card" id="player-card">
+    <div class="dialog__content">
+        <div class="dialog__body">
+            <button class="info-token__hide night-card__hide" type="button" aria-label="Close" id="player-card-close">&times;</button>
+            <div class="night-card__body" id="player-card-body"></div>
+            <div class="player-card__timer" id="player-card-timer" hidden><span></span></div>
+            <p class="night-card__hint" id="player-card-hint">Tap to close</p>
+        </div>
+    </div>
+</dialog>
+
+</main>
+
+<script>
+var URLS = { static: true };
+var ASSET_BASE = "";var I18N = {};
+</script>
+<script src="build/data/en_GB.js"></script>
+<script src="build/runtime.84b37e7b.js" defer></script><script src="build/js/player.1c4553fb.js" defer></script>
+
+<script>
+(function (isDialogSupported, doc, link, script) {
+
+    if (isDialogSupported) {
+        return;
+    }
+
+    link = doc.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "build/css/dialog.css";
+    doc.head.append(link);
+
+    script = doc.createElement("script");
+    script.src = "build/js/dialog.js";
+    doc.body.append(script);
+
+}("showModal" in document.createElement("dialog"), document));
+</script>
+<script>
+// https://github.com/javan/form-request-submit-polyfill
+(function (prototype) {
+
+    if (typeof prototype.requestSubmit == "function") {
+        return;
+    }
+
+    prototype.requestSubmit = function (submitter) {
+
+        if (submitter) {
+
+            validateSubmitter(submitter, this)
+            submitter.click()
+
+        } else {
+
+            submitter = document.createElement("input")
+            submitter.type = "submit"
+            submitter.hidden = true
+            this.appendChild(submitter)
+            submitter.click()
+            this.removeChild(submitter)
+
+        }
+
+    }
+
+    function validateSubmitter(submitter, form) {
+        submitter instanceof HTMLElement || raise(TypeError, "parameter 1 is not of type 'HTMLElement'")
+        submitter.type == "submit" || raise(TypeError, "The specified element is not a submit button")
+        submitter.form == form || raise(DOMException, "The specified element is not owned by this form element", "NotFoundError")
+    }
+
+    function raise(errorConstructor, message, name) {
+        throw new errorConstructor("Failed to execute 'requestSubmit' on 'HTMLFormElement': " + message + ".", name)
+    }
+
+}(HTMLFormElement.prototype));
+</script>
+
+</body>
+</html>
